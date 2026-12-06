@@ -1,0 +1,32 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-002 Pengujian Edit Profil"
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigasi ke Profil
+- tapOn: "Profil"
+- waitForAnimationToEnd
+- assertVisible: "Profil"
+
+# 2. Masuk ke Edit Profile
+- tapOn: "Edit"
+- assertVisible: "Edit"
+
+# 3. Ubah Nama Depan
+- tapOn: "Nama Depan"
+- eraseText: 20
+- inputText: "Afif"
+
+# 4. Simpan Perubahan
+- scrollUntilVisible:
+    element:
+      text: "Simpan"
+    direction: DOWN
+- tapOn: "Simpan"
+- waitForAnimationToEnd
+
+# Verifikasi kembali ke My Profile
+- assertVisible: "My Profile"
+
+- stopApp

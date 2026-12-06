@@ -1,0 +1,19 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-003 Pengujian UMKM"
+---
+- launchApp:
+    clearState: false
+
+# 1. Navigasi ke UMKM
+- tapOn: "UMKM"
+- assertVisible: "UMKM Aisyiyah"
+
+# 2. Test: Pencarian UMKM
+- tapOn: "Cari"
+- inputText: "Kaldu Kokot"
+- pressKey: Enter
+- waitForAnimationToEnd
+
+# 3. Kembali
+- back
+- stopApp
