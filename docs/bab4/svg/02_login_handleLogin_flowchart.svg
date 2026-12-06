@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1180" width="920" height="1180" font-family="Arial, Helvetica, sans-serif" font-size="10.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="460" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">Flowchart — LoginController.handleLogin()</text>
+
+  <!-- Start -->
+  <rect x="200" y="40" width="120" height="30" rx="15" ry="15" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="59" text-anchor="middle" font-weight="bold">Mulai</text>
+
+  <!-- Node 1 -->
+  <rect x="135" y="90" width="250" height="40" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="114" text-anchor="middle"><tspan font-weight="bold">[1]</tspan> Ambil &amp; trim email, password</text>
+
+  <!-- Node 2: email/pass empty -->
+  <polygon points="260,152 385,186 260,220 135,186" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="182" text-anchor="middle" font-weight="bold">[2]</text>
+  <text x="260" y="196" text-anchor="middle">email/password kosong?</text>
+
+  <!-- Node 3 -->
+  <rect x="445" y="164" width="235" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="562" y="182" text-anchor="middle"><tspan font-weight="bold">[3]</tspan> Snackbar "Email &amp; password</text>
+  <text x="562" y="198" text-anchor="middle">harus diisi"; return</text>
+
+  <!-- Node 4: !isEmail -->
+  <polygon points="260,245 385,279 260,313 135,279" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="275" text-anchor="middle" font-weight="bold">[4]</text>
+  <text x="260" y="289" text-anchor="middle">Format email tidak valid?</text>
+
+  <!-- Node 5 -->
+  <rect x="445" y="257" width="235" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="562" y="275" text-anchor="middle"><tspan font-weight="bold">[5]</tspan> Snackbar "Format email</text>
+  <text x="562" y="291" text-anchor="middle">tidak valid"; return</text>
+
+  <!-- Node 6: Lockout -->
+  <polygon points="260,338 395,374 260,410 125,374" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="369" text-anchor="middle" font-weight="bold">[6]</text>
+  <text x="260" y="384" text-anchor="middle">Sedang masa lockout?</text>
+
+  <!-- Node 7 -->
+  <rect x="445" y="352" width="235" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="562" y="370" text-anchor="middle"><tspan font-weight="bold">[7]</tspan> Hitung sisa waktu;</text>
+  <text x="562" y="386" text-anchor="middle">Snackbar "Terblokir"; return</text>
+
+  <!-- Node 8: signInWithPassword -->
+  <rect x="115" y="436" width="290" height="48" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="456" text-anchor="middle"><tspan font-weight="bold">[8]</tspan> isLoading = true; signInWithPassword()</text>
+  <text x="260" y="472" text-anchor="middle">.timeout(2s) [dalam blok try]</text>
+
+  <!-- Node 9: response.user == null -->
+  <polygon points="260,512 375,546 260,580 145,546" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="542" text-anchor="middle" font-weight="bold">[9]</text>
+  <text x="260" y="556" text-anchor="middle">response.user == null?</text>
+
+  <!-- Node 10: reset + analytics + query profiles -->
+  <rect x="105" y="606" width="310" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="626" text-anchor="middle"><tspan font-weight="bold">[10]</tspan> Reset failedAttempts &amp; lockout, logLogin,</text>
+  <text x="260" y="644" text-anchor="middle">Query profiles.maybeSingle().timeout(2s)</text>
+
+  <!-- Node 11: profile == null -->
+  <polygon points="260,684 375,718 260,752 145,718" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="714" text-anchor="middle" font-weight="bold">[11]</text>
+  <text x="260" y="728" text-anchor="middle">profile == null?</text>
+
+  <!-- Node 12: save & HOME -->
+  <rect x="115" y="782" width="290" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="802" text-anchor="middle"><tspan font-weight="bold">[12]</tspan> Susun fullName, _saveLoginStatus()</text>
+  <text x="260" y="819" text-anchor="middle">Get.offAllNamed(Routes.HOME)</text>
+
+  <!-- Node 13: AuthException & failedAttempts >= 3 -->
+  <polygon points="565,718 675,758 565,798 455,758" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="565" y="749" text-anchor="middle" font-weight="bold">[13] AuthException</text>
+  <text x="565" y="764" text-anchor="middle">failedAttempts++;</text>
+  <text x="565" y="778" text-anchor="middle">failedAttempts &gt;= 3?</text>
+
+  <!-- Node 14: Lockout 2 min -->
+  <rect x="405" y="850" width="165" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="487" y="868" text-anchor="middle"><tspan font-weight="bold">[14]</tspan> lockoutUntil = +2m</text>
+  <text x="487" y="884" text-anchor="middle">Snackbar "Terblokir"</text>
+  <text x="487" y="898" text-anchor="middle">(3x Gagal login)</text>
+
+  <!-- Node 15: Gagal Login X/3 -->
+  <rect x="585" y="850" width="155" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="662" y="870" text-anchor="middle"><tspan font-weight="bold">[15]</tspan> Snackbar</text>
+  <text x="662" y="886" text-anchor="middle">"Gagal Login (X/3)"</text>
+
+  <!-- Node 16: catch(e) -->
+  <rect x="755" y="850" width="145" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="827" y="870" text-anchor="middle"><tspan font-weight="bold">[16]</tspan> catch (e):</text>
+  <text x="827" y="886" text-anchor="middle">Snackbar "Kesalahan</text>
+  <text x="827" y="899" text-anchor="middle">sistem"</text>
+
+  <!-- Node 17: finally -->
+  <rect x="370" y="965" width="210" height="40" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="475" y="989" text-anchor="middle"><tspan font-weight="bold">[17]</tspan> finally: isLoading = false</text>
+
+  <!-- Node 18: End -->
+  <rect x="410" y="1095" width="130" height="36" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="475" y="1117" text-anchor="middle" font-weight="bold">[18] Selesai</text>
+
+  <!-- ARROWS -->
+  <line x1="260" y1="70" x2="260" y2="89" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="130" x2="260" y2="151" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 2 -> 3 (Ya) & 2 -> 4 (Tidak) -->
+  <line x1="385" y1="186" x2="444" y2="186" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="405" y="179" font-weight="bold">Ya</text>
+  <line x1="260" y1="220" x2="260" y2="244" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="268" y="236" font-weight="bold">Tidak</text>
+
+  <!-- 4 -> 5 (Ya) & 4 -> 6 (Tidak) -->
+  <line x1="385" y1="279" x2="444" y2="279" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="405" y="272" font-weight="bold">Ya</text>
+  <line x1="260" y1="313" x2="260" y2="337" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="268" y="329" font-weight="bold">Tidak</text>
+
+  <!-- 6 -> 7 (Ya) & 6 -> 8 (Tidak) -->
+  <line x1="395" y1="374" x2="444" y2="374" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="408" y="367" font-weight="bold">Ya</text>
+  <line x1="260" y1="410" x2="260" y2="435" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="268" y="427" font-weight="bold">Tidak</text>
+
+  <!-- Early returns 3, 5, 7 -> 18 (rightmost rail x=905) -->
+  <polyline points="680,186 908,186 908,1055 475,1055 475,1094" fill="none" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="680,279 908,279" fill="none" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <polyline points="680,374 908,374" fill="none" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- 8 -> 9 (normal) -->
+  <line x1="260" y1="484" x2="260" y2="511" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 8 -> 13 (AuthException) -->
+  <polyline points="405,460 565,460 565,717" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="435" y="454" font-size="9.5" font-weight="bold">AuthException</text>
+  <!-- 8 -> 16 (Timeout / Error) -->
+  <polyline points="405,446 827,446 827,849" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="440" font-size="9.5" font-weight="bold">Timeout / Error Lain</text>
+
+  <!-- 9 -> 10 (Tidak) & 9 -> 13 (Ya) -->
+  <line x1="260" y1="580" x2="260" y2="605" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="268" y="596" font-weight="bold">Tidak</text>
+  <polyline points="375,546 565,546" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <text x="415" y="540" font-size="9.5" font-weight="bold">Ya (throw AuthEx)</text>
+
+  <!-- 10 -> 11 (normal) & 10 -> 16 (Timeout / Error) -->
+  <line x1="260" y1="658" x2="260" y2="683" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="415,632 827,632" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <text x="690" y="626" font-size="9.5" font-weight="bold">Timeout / Error DB</text>
+
+  <!-- 11 -> 12 (Tidak) & 11 -> 13 (Ya) -->
+  <line x1="260" y1="752" x2="260" y2="781" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="268" y="770" font-weight="bold">Tidak</text>
+  <polyline points="375,718 565,718" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <text x="415" y="712" font-size="9.5" font-weight="bold">Ya (throw AuthEx)</text>
+
+  <!-- 13 -> 14 (Ya) & 13 -> 15 (Tidak) -->
+  <polyline points="455,758 487,758 487,849" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="492" y="828" font-weight="bold">Ya</text>
+  <polyline points="675,758 662,758 662,849" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="668" y="828" font-weight="bold">Tidak</text>
+
+  <!-- 12, 14, 15, 16 -> 17 -->
+  <polyline points="260,832 260,932 475,932 475,964" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="487,904 487,932" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <polyline points="662,904 662,932 475,932" fill="none" stroke="#000000" stroke-width="1.5"/>
+  <polyline points="827,904 827,932 475,932" fill="none" stroke="#000000" stroke-width="1.5"/>
+
+  <!-- 17 -> 18 -->
+  <line x1="475" y1="1005" x2="475" y2="1094" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

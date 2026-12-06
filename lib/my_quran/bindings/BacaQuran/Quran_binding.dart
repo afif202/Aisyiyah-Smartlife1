@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/controllers/BacaQuran/BacaQuran_controller.dart';
+import 'package:aisyiyah_smartlife/my_quran/controllers/BacaQuran/BacaQuran_controller.dart';
 
 class QuranBinding extends Bindings {
   @override

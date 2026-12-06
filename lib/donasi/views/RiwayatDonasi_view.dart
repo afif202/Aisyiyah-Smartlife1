@@ -1,6 +1,6 @@
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/controllers/RiwayatDonasi_controller.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/views/components/CardDonasi.dart';
+import 'package:aisyiyah_smartlife/donasi/controllers/RiwayatDonasi_controller.dart';
+import 'package:aisyiyah_smartlife/donasi/views/components/CardDonasi.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

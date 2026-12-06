@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 940" width="840" height="940" font-family="Arial, Helvetica, sans-serif" font-size="10.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="420.0" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">Flowchart — Donasi_controller.processPayment() &amp; _executePaymentToApi()</text>
+  <rect x="205.0" y="39.0" width="110" height="26" rx="13" ry="13" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="55.5" text-anchor="middle" fill="#000000">Mulai</text>
+  <polygon points="260,90.0 370.0,118 260,146.0 150.0,118" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="115.0" text-anchor="middle" font-weight="bold" fill="#000000">[1]</text>
+  <text x="260" y="128.0" text-anchor="middle" fill="#000000">currentUser == null?</text>
+  <rect x="472.5" y="97.0" width="225" height="42" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="585" y="115.0" text-anchor="middle" font-weight="bold" fill="#000000">[2] Snackbar "Akses Ditolak"</text>
+  <text x="585" y="128.0" text-anchor="middle" fill="#000000">return</text>
+  <polygon points="260,184.0 380.0,214 260,244.0 140.0,214" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="211.0" text-anchor="middle" font-weight="bold" fill="#000000">[3] logClickDonation()</text>
+  <text x="260" y="224.0" text-anchor="middle" fill="#000000">fix_amount == true?</text>
+  <rect x="40.0" y="288.0" width="200" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="140" y="307.0" text-anchor="middle" font-weight="bold" fill="#000000">[4] Parse nominal fix</text>
+  <text x="140" y="320.0" text-anchor="middle" fill="#000000">dari data[nominal]</text>
+  <rect x="275.0" y="288.0" width="220" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="385" y="307.0" text-anchor="middle" font-weight="bold" fill="#000000">[5] Buka DonasiNominalDialog</text>
+  <text x="385" y="320.0" text-anchor="middle" fill="#000000">Terima inputAmount</text>
+  <rect x="105.0" y="382.0" width="310" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="405.0" text-anchor="middle" font-weight="bold" fill="#000000">[6] Tampilkan loading dialog; [try]</text>
+  <text x="260" y="418.0" text-anchor="middle" fill="#000000">functions.invoke('xendit-payment')</text>
+  <polygon points="260,483.0 380.0,514 260,545.0 140.0,514" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="511.0" text-anchor="middle" font-weight="bold" fill="#000000">[7] Tutup loading (Get.back)</text>
+  <text x="260" y="524.0" text-anchor="middle" fill="#000000">resData['error'] != null?</text>
+  <polygon points="260,592.0 377.5,622 260,652.0 142.5,622" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="619.0" text-anchor="middle" font-weight="bold" fill="#000000">[8]</text>
+  <text x="260" y="632.0" text-anchor="middle" fill="#000000">resData['invoice_url'] != null?</text>
+  <rect x="135.0" y="707.0" width="250" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="260" y="727.0" text-anchor="middle" font-weight="bold" fill="#000000">[9] Get.to(XenditWebView_view)</text>
+  <text x="260" y="740.0" text-anchor="middle" fill="#000000">url: invoice_url</text>
+  <polygon points="615,482.0 720.0,514 615,546.0 510.0,514" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="615" y="511.0" text-anchor="middle" font-weight="bold" fill="#000000">[10] catch (e):</text>
+  <text x="615" y="524.0" text-anchor="middle" fill="#000000">Get.isDialogOpen == true?</text>
+  <rect x="460.0" y="608.0" width="150" height="40" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="535" y="625.0" text-anchor="middle" font-weight="bold" fill="#000000">[11] Get.back()</text>
+  <text x="535" y="638.0" text-anchor="middle" fill="#000000">(tutup loading)</text>
+  <rect x="510.0" y="708.0" width="210" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="615" y="733.5" text-anchor="middle" font-weight="bold" fill="#000000">[12] Snackbar "Gagal: Error"</text>
+  <rect x="355.0" y="848.0" width="130" height="34" rx="17" ry="17" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="420" y="868.5" text-anchor="middle" font-weight="bold" fill="#000000">[13] Selesai</text>
+  <polyline points="260,65 260,89" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="370,118 471,118" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="410" y="111" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="260,146 260,183" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="268" y="168" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="698,118 798,118 798,865 486,865" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="140,214 140,287" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="148" y="256" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="380,214 385,214 385,287" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="392" y="256" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="140,332 140,358 260,358 260,381" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="385,332 385,358 260,358" fill="none" stroke="#000000" stroke-width="1.45"/>
+  <polyline points="260,434 260,482" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="268" y="462" font-size="9.5" font-weight="bold" fill="#000000">Sukses</text>
+  <polyline points="415,408 615,408 615,481" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="495" y="401" font-size="9.5" font-weight="bold" fill="#000000">Exception</text>
+  <polyline points="380,514 509,514" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="415" y="507" font-size="9.5" font-weight="bold" fill="#000000">Ya (throw)</text>
+  <polyline points="260,545 260,591" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="268" y="572" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="260,652 260,706" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="268" y="682" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="142,622 75,622 75,865 354,865" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="84" y="615" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="510,514 535,514 535,607" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="542" y="572" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="720,514 755,514 755,730 721,730" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="725" y="507" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="535,648 535,730 509,730" fill="none" stroke="#000000" stroke-width="1.45"/>
+  <polyline points="535,648 535,686 615,686 615,707" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="260,753 260,810 420,810 420,847" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="615,752 615,810 420,810" fill="none" stroke="#000000" stroke-width="1.45"/>
+</svg>

@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/home/controllers/home_controller.dart';
+import 'package:aisyiyah_smartlife/home/controllers/home_controller.dart';
 import 'package:get/get.dart';
 
 

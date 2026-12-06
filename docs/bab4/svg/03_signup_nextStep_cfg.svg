@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 820" width="820" height="820" font-family="Arial, Helvetica, sans-serif" font-size="11">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="410" y="24" text-anchor="middle" font-size="13" font-weight="bold">CFG — SignUp_controller.nextStep()</text>
+  <text x="410" y="42" text-anchor="middle" font-size="11">N = 28, E = 41, P = 1, V(G) = 41 - 28 + 2(1) = 15</text>
+
+  <!-- Node 1 -->
+  <circle cx="80" cy="76" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="80" y="80" text-anchor="middle" font-weight="bold">1</text>
+
+  <!-- Row 1: Email (y=138 / error y=190) -->
+  <circle cx="80" cy="138" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="80" y="142" text-anchor="middle" font-weight="bold">2</text>
+  <circle cx="200" cy="138" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="142" text-anchor="middle" font-weight="bold">3</text>
+  <circle cx="200" cy="194" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="198" text-anchor="middle" font-weight="bold">4</text>
+  <circle cx="330" cy="138" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="330" y="142" text-anchor="middle" font-weight="bold">5</text>
+  <circle cx="330" cy="194" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="330" y="198" text-anchor="middle" font-weight="bold">6</text>
+  <circle cx="480" cy="138" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="480" y="142" text-anchor="middle" font-weight="bold">7</text>
+
+  <!-- Row 2: Name (y=260 / error y=316) -->
+  <circle cx="80" cy="260" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="80" y="264" text-anchor="middle" font-weight="bold">8</text>
+  <circle cx="200" cy="260" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="264" text-anchor="middle" font-weight="bold">9</text>
+  <circle cx="200" cy="316" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="320" text-anchor="middle" font-weight="bold">10</text>
+  <circle cx="330" cy="260" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="330" y="264" text-anchor="middle" font-weight="bold">11</text>
+  <circle cx="330" cy="316" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="330" y="320" text-anchor="middle" font-weight="bold">12</text>
+  <circle cx="480" cy="260" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="480" y="264" text-anchor="middle" font-weight="bold">13</text>
+
+  <!-- Row 3: Phone (y=382 / error y=438) -->
+  <circle cx="80" cy="382" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="80" y="386" text-anchor="middle" font-weight="bold">14</text>
+  <circle cx="200" cy="382" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="386" text-anchor="middle" font-weight="bold">15</text>
+  <circle cx="200" cy="438" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="442" text-anchor="middle" font-weight="bold">16</text>
+  <circle cx="480" cy="382" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="480" y="386" text-anchor="middle" font-weight="bold">17</text>
+
+  <!-- Row 4: Location (y=502 / error y=558) -->
+  <circle cx="80" cy="502" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="80" y="506" text-anchor="middle" font-weight="bold">18</text>
+  <circle cx="200" cy="502" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="506" text-anchor="middle" font-weight="bold">19</text>
+  <circle cx="200" cy="558" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="562" text-anchor="middle" font-weight="bold">20</text>
+
+  <!-- Row 5: Password (y=624 / error y=680) -->
+  <circle cx="80" cy="624" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="80" y="628" text-anchor="middle" font-weight="bold">21</text>
+  <circle cx="200" cy="624" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="628" text-anchor="middle" font-weight="bold">22</text>
+  <circle cx="200" cy="680" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="200" y="684" text-anchor="middle" font-weight="bold">23</text>
+  <circle cx="330" cy="624" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="330" y="628" text-anchor="middle" font-weight="bold">24</text>
+  <circle cx="330" cy="680" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="330" y="684" text-anchor="middle" font-weight="bold">25</text>
+
+  <!-- Nodes 26, 27, 28 -->
+  <circle cx="650" cy="624" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="650" y="628" text-anchor="middle" font-weight="bold">26</text>
+  <circle cx="650" cy="705" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="650" y="709" text-anchor="middle" font-weight="bold">27</text>
+  <circle cx="650" cy="780" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/><text x="650" y="784" text-anchor="middle" font-weight="bold">28</text>
+
+  <!-- EDGES (41) -->
+  <!-- 1->2 -->
+  <line x1="80" y1="92" x2="80" y2="121" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- False chain 2->8->14->18->21->26 -->
+  <line x1="80" y1="154" x2="80" y2="243" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="68" y="202" font-size="10" font-weight="bold">F</text>
+  <line x1="80" y1="276" x2="80" y2="365" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="68" y="324" font-size="10" font-weight="bold">F</text>
+  <line x1="80" y1="398" x2="80" y2="485" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="68" y="446" font-size="10" font-weight="bold">F</text>
+  <line x1="80" y1="518" x2="80" y2="607" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="68" y="566" font-size="10" font-weight="bold">F</text>
+  <polyline points="80,640 80,736 590,736 590,624 633,624" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="86" y="730" font-size="10" font-weight="bold">F</text>
+
+  <!-- Row 1 -->
+  <line x1="96" y1="138" x2="183" y2="138" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="136" y="132" font-size="10" font-weight="bold">T</text>
+  <line x1="200" y1="154" x2="200" y2="177" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="206" y="170" font-size="10" font-weight="bold">T</text>
+  <line x1="216" y1="138" x2="313" y2="138" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="262" y="132" font-size="10" font-weight="bold">F</text>
+  <line x1="330" y1="154" x2="330" y2="177" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="336" y="170" font-size="10" font-weight="bold">T</text>
+  <line x1="346" y1="138" x2="463" y2="138" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="402" y="132" font-size="10" font-weight="bold">F</text>
+  <polyline points="496,138 650,138 650,607" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Row 2 -->
+  <line x1="96" y1="260" x2="183" y2="260" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="136" y="254" font-size="10" font-weight="bold">T</text>
+  <line x1="200" y1="276" x2="200" y2="299" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="206" y="292" font-size="10" font-weight="bold">T</text>
+  <line x1="216" y1="260" x2="313" y2="260" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="262" y="254" font-size="10" font-weight="bold">F</text>
+  <line x1="330" y1="276" x2="330" y2="299" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="336" y="292" font-size="10" font-weight="bold">T</text>
+  <line x1="346" y1="260" x2="463" y2="260" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="402" y="254" font-size="10" font-weight="bold">F</text>
+  <polyline points="496,260 650,260" fill="none" stroke="#000000" stroke-width="1.4"/>
+
+  <!-- Row 3 -->
+  <line x1="96" y1="382" x2="183" y2="382" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="136" y="376" font-size="10" font-weight="bold">T</text>
+  <line x1="200" y1="398" x2="200" y2="421" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="206" y="414" font-size="10" font-weight="bold">T</text>
+  <line x1="216" y1="382" x2="463" y2="382" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="335" y="376" font-size="10" font-weight="bold">F</text>
+  <polyline points="496,382 650,382" fill="none" stroke="#000000" stroke-width="1.4"/>
+
+  <!-- Row 4 -->
+  <line x1="96" y1="502" x2="183" y2="502" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="136" y="496" font-size="10" font-weight="bold">T</text>
+  <line x1="200" y1="518" x2="200" y2="541" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="206" y="534" font-size="10" font-weight="bold">T</text>
+  <polyline points="216,502 650,502" fill="none" stroke="#000000" stroke-width="1.4"/><text x="402" y="496" font-size="10" font-weight="bold">F</text>
+
+  <!-- Row 5 -->
+  <line x1="96" y1="624" x2="183" y2="624" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="136" y="618" font-size="10" font-weight="bold">T</text>
+  <line x1="200" y1="640" x2="200" y2="663" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="206" y="656" font-size="10" font-weight="bold">T</text>
+  <line x1="216" y1="624" x2="313" y2="624" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="262" y="618" font-size="10" font-weight="bold">F</text>
+  <line x1="330" y1="640" x2="330" y2="663" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="336" y="656" font-size="10" font-weight="bold">T</text>
+  <line x1="346" y1="624" x2="633" y2="624" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="480" y="618" font-size="10" font-weight="bold">F</text>
+
+  <!-- 26->27 (T), 26->28 (F), 27->28 -->
+  <line x1="650" y1="640" x2="650" y2="688" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="658" y="668" font-size="10" font-weight="bold">T</text>
+  <line x1="650" y1="721" x2="650" y2="763" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polyline points="666,624 720,624 720,780 667,780" fill="none" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/><text x="692" y="618" font-size="10" font-weight="bold">F</text>
+
+  <!-- Early returns rail (4,6,10,12,16,20,23,25 -> 28 via x=415 -> y=780) -->
+  <polyline points="200,210 200,224 415,224 415,780 633,780" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="330,210 330,224" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polyline points="200,332 200,346 415,346" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polyline points="330,332 330,346" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polyline points="200,454 200,468 415,468" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polyline points="200,574 200,588 415,588" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polyline points="200,696 200,710 415,710" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polyline points="330,696 330,710" fill="none" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,3"/>
+</svg>

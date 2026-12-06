@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/KegiatanModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/KegiatanModel.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 

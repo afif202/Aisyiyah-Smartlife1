@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/my_quran/controllers/QuranAudioPlayer/QuranAudioPlayer_controller.dart';
+import 'package:aisyiyah_smartlife/my_quran/controllers/QuranAudioPlayer/QuranAudioPlayer_controller.dart';
 import 'package:get/get.dart';
 
 class QuranAudioPlayer_binding extends Bindings{

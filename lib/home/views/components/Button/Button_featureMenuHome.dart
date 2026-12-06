@@ -1,5 +1,5 @@
 
-import 'package:aisyiyah_smartlife/modules/donasi/views/Donasi_view.dart';
+import 'package:aisyiyah_smartlife/donasi/views/Donasi_view.dart';
 import 'package:aisyiyah_smartlife/routes/app_pages.dart';
 
 import 'package:flutter/material.dart';

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:alarm/alarm.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/AlarmRingScreen_view.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/AlarmRingScreen_view.dart';
 
 class AlarmService extends GetxService {
   late StreamSubscription<AlarmSettings> _subscription;

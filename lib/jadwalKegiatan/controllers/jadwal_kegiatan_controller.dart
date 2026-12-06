@@ -1,6 +1,6 @@
 import 'package:aisyiyah_smartlife/core/services/notification/LocalNotificationService.dart';
 import 'package:aisyiyah_smartlife/core/utils/SafePrint.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/components/JadwalKegiatanOtomatisModal.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/components/JadwalKegiatanOtomatisModal.dart';
 
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -8,8 +8,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'components/SearchAndSort.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/KegiatanModel.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/ProfileModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/KegiatanModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/ProfileModel.dart';
 
 
 class JadwalKegiatanController extends GetxController {

@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/controllers/KalenderHijriyah/KalenderHijriyah_controller.dart';
+import 'package:aisyiyah_smartlife/my_quran/controllers/KalenderHijriyah/KalenderHijriyah_controller.dart';
 
 class KalenderHijriyah_binding extends Bindings {
   @override

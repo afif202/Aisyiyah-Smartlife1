@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/ExportExcelController.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/ExportExcelController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

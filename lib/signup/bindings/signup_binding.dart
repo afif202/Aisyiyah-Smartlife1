@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/signup/controllers/signup_controller.dart';
+import 'package:aisyiyah_smartlife/signup/controllers/signup_controller.dart';
 import 'package:get/get.dart';
 
 

@@ -1,5 +1,5 @@
-import 'package:aisyiyah_smartlife/modules/umkm/controllers/KelolaUmkm_controller.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/views/TambahUmkm_view.dart';
+import 'package:aisyiyah_smartlife/umkm/controllers/KelolaUmkm_controller.dart';
+import 'package:aisyiyah_smartlife/umkm/views/TambahUmkm_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';

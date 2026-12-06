@@ -1,8 +1,8 @@
-import 'package:aisyiyah_smartlife/modules/my_quran/models/Ensiklopedi%20Hadist/HadistCategory_model.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/models/Ensiklopedi%20Hadist/HadistPreview_model.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/service/EnsiklopediaHadist_service.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/EnsiklopediHadist/HadistDetail_view.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/EnsiklopediHadist/Hadist_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/models/Ensiklopedi%20Hadist/HadistCategory_model.dart';
+import 'package:aisyiyah_smartlife/my_quran/models/Ensiklopedi%20Hadist/HadistPreview_model.dart';
+import 'package:aisyiyah_smartlife/my_quran/service/EnsiklopediaHadist_service.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/EnsiklopediHadist/HadistDetail_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/EnsiklopediHadist/Hadist_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

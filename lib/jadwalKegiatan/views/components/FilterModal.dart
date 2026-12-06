@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/components/SearchAndSort.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/components/SearchAndSort.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 // Model Sederhana untuk Dropdown Item

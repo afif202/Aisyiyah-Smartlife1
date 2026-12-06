@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 960" width="1060" height="960" font-family="Arial, Helvetica, sans-serif" font-size="10.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="530.0" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">Flowchart — FormDonasi_controller.saveDonasi()</text>
+  <rect x="140.0" y="38.0" width="100" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="53.5" text-anchor="middle" fill="#000000">Mulai</text>
+  <polygon points="190,83.0 285.0,108 190,133.0 95.0,108" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="105.0" text-anchor="middle" font-weight="bold" fill="#000000">[1]</text>
+  <text x="190" y="118.0" text-anchor="middle" fill="#000000">isLoading == true?</text>
+  <polygon points="190,163.0 297.5,190 190,217.0 82.5,190" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="187.0" text-anchor="middle" font-weight="bold" fill="#000000">[2]</text>
+  <text x="190" y="200.0" text-anchor="middle" fill="#000000">Foto &amp; URL kosong?</text>
+  <rect x="327.5" y="171.0" width="175" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="415" y="187.0" text-anchor="middle" font-weight="bold" fill="#000000">[3] Snackbar foto wajib</text>
+  <text x="415" y="200.0" text-anchor="middle" fill="#000000">return</text>
+  <polygon points="190,246.0 290.0,272 190,298.0 90.0,272" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="269.0" text-anchor="middle" font-weight="bold" fill="#000000">[4]</text>
+  <text x="190" y="282.0" text-anchor="middle" fill="#000000">nama.isEmpty?</text>
+  <rect x="327.5" y="253.0" width="175" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="415" y="269.0" text-anchor="middle" font-weight="bold" fill="#000000">[5] Snackbar nama wajib</text>
+  <text x="415" y="282.0" text-anchor="middle" fill="#000000">return</text>
+  <polygon points="190,328.0 295.0,354 190,380.0 85.0,354" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="351.0" text-anchor="middle" font-weight="bold" fill="#000000">[6]</text>
+  <text x="190" y="364.0" text-anchor="middle" fill="#000000">nama &lt; 3 || &gt; 50?</text>
+  <rect x="327.5" y="335.0" width="175" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="415" y="351.0" text-anchor="middle" font-weight="bold" fill="#000000">[7] Snackbar 3–50 char</text>
+  <text x="415" y="364.0" text-anchor="middle" fill="#000000">return</text>
+  <polygon points="190,410.0 302.5,438 190,466.0 77.5,438" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="435.0" text-anchor="middle" font-weight="bold" fill="#000000">[8]</text>
+  <text x="190" y="448.0" text-anchor="middle" fill="#000000">deskripsi != "" &amp;&amp; &lt; 10?</text>
+  <rect x="327.5" y="419.0" width="175" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="415" y="435.0" text-anchor="middle" font-weight="bold" fill="#000000">[9] Snackbar min 10 char</text>
+  <text x="415" y="448.0" text-anchor="middle" fill="#000000">return</text>
+  <polygon points="190,498.0 287.5,524 190,550.0 92.5,524" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="521.0" text-anchor="middle" font-weight="bold" fill="#000000">[10]</text>
+  <text x="190" y="534.0" text-anchor="middle" fill="#000000">fixAmount == true?</text>
+  <polygon points="190,584.0 290.0,610 190,636.0 90.0,610" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="607.0" text-anchor="middle" font-weight="bold" fill="#000000">[11]</text>
+  <text x="190" y="620.0" text-anchor="middle" fill="#000000">nominalStr.isEmpty?</text>
+  <rect x="327.5" y="591.0" width="175" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="415" y="607.0" text-anchor="middle" font-weight="bold" fill="#000000">[12] Snackbar nominal</text>
+  <text x="415" y="620.0" text-anchor="middle" fill="#000000">wajib; return</text>
+  <polygon points="190,670.0 302.5,698 190,726.0 77.5,698" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="190" y="695.0" text-anchor="middle" font-weight="bold" fill="#000000">[13]</text>
+  <text x="190" y="708.0" text-anchor="middle" fill="#000000">Nominal bukan angka &gt;= 0?</text>
+  <rect x="327.5" y="679.0" width="175" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="415" y="695.0" text-anchor="middle" font-weight="bold" fill="#000000">[14] Snackbar nominal</text>
+  <text x="415" y="708.0" text-anchor="middle" fill="#000000">tidak valid; return</text>
+  <polygon points="760,81.0 877.5,110 760,139.0 642.5,110" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="760" y="107.0" text-anchor="middle" font-weight="bold" fill="#000000">[15] isLoading = true; [try]</text>
+  <text x="760" y="120.0" text-anchor="middle" fill="#000000">currentUser == null?</text>
+  <rect x="900.0" y="89.0" width="140" height="42" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="970" y="107.0" text-anchor="middle" font-weight="bold" fill="#000000">[16] Snackbar sesi</text>
+  <text x="970" y="120.0" text-anchor="middle" fill="#000000">berakhir; return</text>
+  <polygon points="760,187.0 870.0,215 760,243.0 650.0,215" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="760" y="212.0" text-anchor="middle" font-weight="bold" fill="#000000">[17]</text>
+  <text x="760" y="225.0" text-anchor="middle" fill="#000000">selectedImage != null?</text>
+  <rect x="867.5" y="273.0" width="175" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="955" y="292.0" text-anchor="middle" font-weight="bold" fill="#000000">[18] Upload storage</text>
+  <text x="955" y="305.0" text-anchor="middle" fill="#000000">('donasi-gambar')</text>
+  <polygon points="760,357.0 867.5,385 760,413.0 652.5,385" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="760" y="382.0" text-anchor="middle" font-weight="bold" fill="#000000">[19] Susun payload data</text>
+  <text x="760" y="395.0" text-anchor="middle" fill="#000000">editId != null?</text>
+  <rect x="580.0" y="473.0" width="170" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="665" y="492.0" text-anchor="middle" font-weight="bold" fill="#000000">[20] update donasi_rk</text>
+  <text x="665" y="505.0" text-anchor="middle" fill="#000000">.eq(id, editId)</text>
+  <rect x="770.0" y="473.0" width="170" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="855" y="498.5" text-anchor="middle" font-weight="bold" fill="#000000">[21] insert donasi_rk</text>
+  <rect x="607.5" y="587.0" width="205" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="710" y="607.0" text-anchor="middle" font-weight="bold" fill="#000000">[22] Get.back(result: true)</text>
+  <text x="710" y="620.0" text-anchor="middle" fill="#000000">Snackbar "Sukses"</text>
+  <rect x="872.5" y="587.0" width="165" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="955" y="607.0" text-anchor="middle" font-weight="bold" fill="#000000">[23] catch (e):</text>
+  <text x="955" y="620.0" text-anchor="middle" fill="#000000">Snackbar "Gagal"</text>
+  <rect x="712.5" y="726.0" width="215" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="820" y="748.5" text-anchor="middle" font-weight="bold" fill="#000000">[24] finally: isLoading = false</text>
+  <rect x="755.0" y="851.0" width="130" height="34" rx="17" ry="17" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="820" y="871.5" text-anchor="middle" font-weight="bold" fill="#000000">[25] Selesai</text>
+  <polyline points="190,62 190,82" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="190,133 190,162" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="197" y="150" font-size="9.5" font-weight="bold" fill="#000000">Tdk</text>
+  <polyline points="95,108 35,108 35,868 754,868" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="55" y="101" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="302,190 326,190" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="306" y="184" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="190,217 190,245" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="197" y="230" font-size="9.5" font-weight="bold" fill="#000000">Tdk</text>
+  <polyline points="290,272 326,272" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="306" y="266" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="190,299 190,327" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="197" y="312" font-size="9.5" font-weight="bold" fill="#000000">Tdk</text>
+  <polyline points="302,354 326,354" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="306" y="348" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="190,381 190,409" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="197" y="394" font-size="9.5" font-weight="bold" fill="#000000">Tdk</text>
+  <polyline points="302,438 326,438" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="306" y="432" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="190,465 190,497" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="197" y="478" font-size="9.5" font-weight="bold" fill="#000000">Tdk</text>
+  <polyline points="290,610 326,610" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="306" y="604" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="190,637 190,669" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="197" y="650" font-size="9.5" font-weight="bold" fill="#000000">Tdk</text>
+  <polyline points="190,550 190,583" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="197" y="570" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="288,524 585,524 585,110 641,110" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="485" y="517" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="302,698 326,698" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="306" y="692" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="190,726 190,765 585,765 585,524" fill="none" stroke="#000000" stroke-width="1.45"/>
+  <text x="360" y="758" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="503,190 540,190 540,868 754,868" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="503,272 540,272" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3"/>
+  <polyline points="503,354 540,354" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3"/>
+  <polyline points="503,438 540,438" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3"/>
+  <polyline points="503,610 540,610" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3"/>
+  <polyline points="503,698 540,698" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3"/>
+  <polyline points="878,110 899,110" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="882" y="103" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="760,139 760,186" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="767" y="166" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="970,131 970,165 1048,165 1048,745 928,745" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="870,215 955,215 955,272" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="905" y="208" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="760,243 760,356" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="767" y="300" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="955,317 955,385 869,385" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="910" y="378" font-size="9.5" font-weight="bold" fill="#000000">OK</text>
+  <polyline points="1043,295 1043,610 1038,610" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="1020" y="440" font-size="9.5" font-weight="bold" fill="#000000">Err</text>
+  <polyline points="652,385 665,385 665,472" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="672" y="440" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="868,385 855,385 855,472" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="862" y="440" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="665,517 665,565 710,565 710,586" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="672" y="550" font-size="9.5" font-weight="bold" fill="#000000">OK</text>
+  <polyline points="855,517 855,565 710,565" fill="none" stroke="#000000" stroke-width="1.45"/>
+  <text x="820" y="550" font-size="9.5" font-weight="bold" fill="#000000">OK</text>
+  <polyline points="750,495 765,495 765,548 955,548 955,586" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="895" y="542" font-size="9.5" font-weight="bold" fill="#000000">Err</text>
+  <polyline points="940,495 955,495 955,548" fill="none" stroke="#000000" stroke-width="1.45"/>
+  <text x="944" y="488" font-size="9.5" font-weight="bold" fill="#000000">Err</text>
+  <polyline points="710,633 710,685 820,685 820,725" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="955,633 955,685 820,685" fill="none" stroke="#000000" stroke-width="1.45"/>
+  <polyline points="820,764 820,850" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+</svg>

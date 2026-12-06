@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/login/controllers/login_controller.dart';
+import 'package:aisyiyah_smartlife/login/controllers/login_controller.dart';
 import 'package:get/get.dart';
 
 

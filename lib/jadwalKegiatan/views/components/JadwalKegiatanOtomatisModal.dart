@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/KegiatanModel.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/components/DetailModal.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/components/KegiatanModal.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/KegiatanModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/components/DetailModal.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/components/KegiatanModal.dart';
 
 class JadwalKegiatanOtomatisModal extends StatelessWidget {
   final JadwalKegiatanController controller;

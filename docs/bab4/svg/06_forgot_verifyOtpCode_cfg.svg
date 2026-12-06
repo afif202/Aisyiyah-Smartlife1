@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 640" width="510" height="640" font-family="Arial, Helvetica, sans-serif" font-size="10.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="255.0" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">CFG — ForgotPasswordController.verifyOtpCode()</text>
+  <text x="255.0" y="42" text-anchor="middle" font-size="11" fill="#000000">N = 11, E = 15, P = 1, V(G) = 15 - 11 + 2(1) = 6</text>
+  <circle cx="220" cy="82" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="220" y="85.5" text-anchor="middle" font-weight="bold" fill="#000000">1</text>
+  <circle cx="400" cy="82" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="400" y="85.5" text-anchor="middle" font-weight="bold" fill="#000000">2</text>
+  <circle cx="220" cy="162" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="220" y="165.5" text-anchor="middle" font-weight="bold" fill="#000000">3</text>
+  <circle cx="400" cy="162" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="400" y="165.5" text-anchor="middle" font-weight="bold" fill="#000000">4</text>
+  <circle cx="220" cy="248" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="220" y="251.5" text-anchor="middle" font-weight="bold" fill="#000000">5</text>
+  <circle cx="110" cy="345" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="110" y="348.5" text-anchor="middle" font-weight="bold" fill="#000000">6</text>
+  <circle cx="110" cy="445" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="110" y="448.5" text-anchor="middle" font-weight="bold" fill="#000000">7</text>
+  <circle cx="285" cy="385" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="285" y="388.5" text-anchor="middle" font-weight="bold" fill="#000000">8</text>
+  <circle cx="405" cy="385" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="405" y="388.5" text-anchor="middle" font-weight="bold" fill="#000000">9</text>
+  <circle cx="255" cy="525" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="255" y="528.5" text-anchor="middle" font-weight="bold" fill="#000000">10</text>
+  <circle cx="255" cy="600" r="17.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="255" y="603.5" text-anchor="middle" font-weight="bold" fill="#000000">11</text>
+  <line x1="237.0" y1="82.0" x2="381.5" y2="82.0" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="309.2" y="75.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">T</text>
+  <line x1="220.0" y1="99.0" x2="220.0" y2="143.5" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="210.0" y="121.2" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">F</text>
+  <polyline points="417,82 470,82 470,600 273,600" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="237.0" y1="162.0" x2="381.5" y2="162.0" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="309.2" y="155.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">T</text>
+  <line x1="220.0" y1="179.0" x2="220.0" y2="229.5" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="210.0" y="204.2" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">F</text>
+  <polyline points="417,162 470,162" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3"/>
+  <line x1="207.2" y1="259.2" x2="123.9" y2="332.8" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="151.6" y="292.0" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">OK</text>
+  <line x1="227.3" y1="263.4" x2="277.1" y2="368.3" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="274.2" y="311.8" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">AuthEx</text>
+  <line x1="233.7" y1="258.1" x2="390.1" y2="374.0" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="325.9" y="308.1" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">Err</text>
+  <line x1="110.0" y1="362.0" x2="110.0" y2="426.5" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="100.0" y="394.2" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">T</text>
+  <line x1="120.7" y1="358.2" x2="243.4" y2="510.6" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="196.0" y="430.4" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#000000">F</text>
+  <line x1="124.9" y1="453.2" x2="238.8" y2="516.1" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="281.4" y1="401.6" x2="258.9" y2="506.9" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="392.6" y1="396.6" x2="268.5" y2="512.4" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="255.0" y1="542.0" x2="255.0" y2="581.5" stroke="#000000" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

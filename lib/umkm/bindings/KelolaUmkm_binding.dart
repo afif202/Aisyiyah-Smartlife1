@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/umkm/controllers/KelolaUmkm_controller.dart';
+import 'package:aisyiyah_smartlife/umkm/controllers/KelolaUmkm_controller.dart';
 import 'package:get/get.dart';
 import '../controllers/umkm_controller.dart';
 

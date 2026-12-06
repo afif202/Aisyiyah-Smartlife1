@@ -1,6 +1,6 @@
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/services/AlarmService.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/service/JadwalSholatAlarm_service.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/services/AlarmService.dart';
+import 'package:aisyiyah_smartlife/my_quran/service/JadwalSholatAlarm_service.dart';
 import 'package:alarm/alarm.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

@@ -1,13 +1,13 @@
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/bindings/ExportExcelBinding.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/ExportExcelView.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/components/AlarmModal_view.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/components/FilterModal.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/components/JadwalKegiatanOtomatisModal.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/components/KegiatanModal.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/bindings/ExportExcelBinding.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/ExportExcelView.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/components/AlarmModal_view.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/components/FilterModal.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/components/JadwalKegiatanOtomatisModal.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/components/KegiatanModal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
 
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
 

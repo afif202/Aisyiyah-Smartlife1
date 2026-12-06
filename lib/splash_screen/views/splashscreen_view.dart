@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:aisyiyah_smartlife/modules/splash_screen/controllers/splashscreen_controller.dart';
+import 'package:aisyiyah_smartlife/splash_screen/controllers/splashscreen_controller.dart';
 
 class Splashscreen_view extends GetView<Splashscreen_controller> {
   const Splashscreen_view({super.key});

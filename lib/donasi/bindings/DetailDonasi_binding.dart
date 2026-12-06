@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/donasi/controllers/DetailDonasi_controller.dart';
+import 'package:aisyiyah_smartlife/donasi/controllers/DetailDonasi_controller.dart';
 import 'package:get/get.dart';
 
 class DetailDonasi_binding extends Bindings{

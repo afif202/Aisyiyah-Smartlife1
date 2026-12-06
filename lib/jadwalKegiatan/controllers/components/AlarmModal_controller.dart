@@ -5,8 +5,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:alarm/alarm.dart';
 
 
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/KegiatanModel.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/KegiatanModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
 
 class AlarmModalController extends GetxController {
   final JadwalKegiatanController _mainController = Get.find<JadwalKegiatanController>();

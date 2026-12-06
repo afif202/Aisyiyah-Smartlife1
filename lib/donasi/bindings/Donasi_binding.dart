@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/donasi/controllers/Donasi_controller.dart';
+import 'package:aisyiyah_smartlife/donasi/controllers/Donasi_controller.dart';
 import 'package:get/get.dart';
 
 class Donasi_binding extends Bindings{

@@ -1,4 +1,5 @@
-import 'package:aisyiyah_smartlife/modules/login/controllers/login_controller.dart';
+
+import 'package:aisyiyah_smartlife/login/controllers/login_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -43,7 +44,16 @@ class LoginView extends GetView<LoginController> {
                 ),
               )),
 
-              const SizedBox(height: 40),
+              Align(
+                alignment: Alignment.topRight,
+                child: TextButton(
+                  onPressed : controller.navigateToForgotPassword,
+                  child     : const Text('Lupa Password?', style: TextStyle(color: AppColors.font_green_1)),
+                ),
+              ),
+
+
+              const SizedBox(height: 10),
 
               Obx(() => PrimaryButton(
                   isLoading : controller.isLoading.value,
@@ -53,13 +63,12 @@ class LoginView extends GetView<LoginController> {
                   animasi   : Curves.easeInOut
               )),
 
-              const SizedBox(height: 20),
-
-
+              const SizedBox(height: 16),
               TextButton(
                 onPressed : controller.navigateToSignUp,
                 child     : const Text('Belum punya akun? Daftar di sini', style: TextStyle(color: AppColors.font_green_1)),
               ),
+
               Center(
                 child:Row(
                   children: [
@@ -69,18 +78,33 @@ class LoginView extends GetView<LoginController> {
                             child :const Divider())),
                     Text("Atau Coba", style: TextStyle(color: Colors.black54)),
                     Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.only(left:10, right: 10),
-                          child : const Divider(),
-                        ),
+                      child: Container(
+                        margin: const EdgeInsets.only(left:10, right: 10),
+                        child : const Divider(),
+                      ),
                     ),
                   ],
                 ),
               ),
-              TextButton(
-                onPressed : controller.navigateToMyQuran,
-                child     : const Text('Masuk Sebagai Tamu', style: TextStyle(color: AppColors.font_green_1)),
-              )
+              const SizedBox(height: 16),
+              // Tombol Login Google
+              Obx(() => OutlinedButton(
+                onPressed: controller.isLoading.value ? null : controller.signInWithGoogle,
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  side: BorderSide(color: AppColors.green_3, width: 2.5),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  backgroundColor: AppColors.cream_1
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset('assets/icons/google.png', height: 24),
+                    const SizedBox(width: 12),
+                    const Text("Masuk dengan Google", style: TextStyle(color: Colors.black87, fontWeight: FontWeight.w600)),
+                  ],
+                ),
+              )),
             ],
           ),
         ),

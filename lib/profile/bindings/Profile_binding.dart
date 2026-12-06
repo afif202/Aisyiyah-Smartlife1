@@ -1,4 +1,4 @@
-import 'package:aisyiyah_smartlife/modules/profile/controllers/Profile_controller.dart';
+import 'package:aisyiyah_smartlife/profile/controllers/Profile_controller.dart';
 
 import 'package:get/get.dart';
 

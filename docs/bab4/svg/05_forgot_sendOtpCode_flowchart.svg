@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 740" width="760" height="740" font-family="Arial, Helvetica, sans-serif" font-size="10.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="380.0" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">Flowchart — ForgotPasswordController.sendOtpCode()</text>
+  <rect x="165.0" y="42.0" width="110" height="28" rx="14" ry="14" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="220" y="59.5" text-anchor="middle" fill="#000000">Mulai</text>
+  <polygon points="220,97.0 325.0,128 220,159.0 115.0,128" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="220" y="124.8" text-anchor="middle" font-weight="bold" fill="#000000">[1]</text>
+  <text x="220" y="138.2" text-anchor="middle" fill="#000000">Koneksi offline?</text>
+  <rect x="415.0" y="106.0" width="210" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="520" y="124.8" text-anchor="middle" font-weight="bold" fill="#000000">[2] Snackbar "Offline"</text>
+  <text x="520" y="138.2" text-anchor="middle" fill="#000000">return</text>
+  <polygon points="220,200.0 335.0,232 220,264.0 105.0,232" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="220" y="228.8" text-anchor="middle" font-weight="bold" fill="#000000">[3]</text>
+  <text x="220" y="242.2" text-anchor="middle" fill="#000000">Email kosong / invalid?</text>
+  <rect x="415.0" y="210.0" width="210" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="520" y="228.8" text-anchor="middle" font-weight="bold" fill="#000000">[4] Snackbar "Email valid"</text>
+  <text x="520" y="242.2" text-anchor="middle" fill="#000000">return</text>
+  <rect x="85.0" y="310.0" width="270" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="220" y="332.8" text-anchor="middle" font-weight="bold" fill="#000000">[5] isLoading = true; [try]</text>
+  <text x="220" y="346.2" text-anchor="middle" fill="#000000">resetPasswordForEmail().timeout(2s)</text>
+  <rect x="25.0" y="429.0" width="210" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="130" y="452.8" text-anchor="middle" font-weight="bold" fill="#000000">[6] logCustomEvent, Snackbar</text>
+  <text x="130" y="466.2" text-anchor="middle" fill="#000000">"Sukses", ke VERIFY_OTP</text>
+  <rect x="265.0" y="429.0" width="200" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="365" y="452.8" text-anchor="middle" font-weight="bold" fill="#000000">[7] on AuthException:</text>
+  <text x="365" y="466.2" text-anchor="middle" fill="#000000">Snackbar "Gagal"</text>
+  <rect x="490.0" y="429.0" width="200" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="590" y="452.8" text-anchor="middle" font-weight="bold" fill="#000000">[8] catch (e): Snackbar</text>
+  <text x="590" y="466.2" text-anchor="middle" fill="#000000">"Kesalahan sistem"</text>
+  <rect x="260.0" y="556.0" width="210" height="40" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="365" y="579.5" text-anchor="middle" font-weight="bold" fill="#000000">[9] finally: isLoading = false</text>
+  <rect x="300.0" y="661.0" width="130" height="34" rx="17" ry="17" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="365" y="681.5" text-anchor="middle" font-weight="bold" fill="#000000">[10] Selesai</text>
+  <polyline points="220,70 220,96" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="325,128 414,128" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="360" y="121" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="220,159 220,199" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="228" y="182" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="335,232 414,232" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="365" y="225" font-size="9.5" font-weight="bold" fill="#000000">Ya</text>
+  <polyline points="220,264 220,309" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="228" y="290" font-size="9.5" font-weight="bold" fill="#000000">Tidak</text>
+  <polyline points="625,128 720,128 720,678 431,678" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <polyline points="625,232 720,232" fill="none" stroke="#000000" stroke-width="1.25" stroke-dasharray="4,3"/>
+  <polyline points="130,362 130,428" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="136" y="402" font-size="9.5" font-weight="bold" fill="#000000">Sukses</text>
+  <polyline points="270,362 270,395 365,395 365,428" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="282" y="389" font-size="9.5" font-weight="bold" fill="#000000">AuthException</text>
+  <polyline points="355,336 590,336 590,428" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <text x="465" y="330" font-size="9.5" font-weight="bold" fill="#000000">Timeout / Error</text>
+  <polyline points="130,483 130,526 365,526 365,555" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="365,483 365,555" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+  <polyline points="590,483 590,526 365,526" fill="none" stroke="#000000" stroke-width="1.45"/>
+  <polyline points="365,596 365,660" fill="none" stroke="#000000" stroke-width="1.45" marker-end="url(#arrow)"/>
+</svg>

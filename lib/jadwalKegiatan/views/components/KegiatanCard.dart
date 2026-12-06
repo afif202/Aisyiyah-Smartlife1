@@ -1,13 +1,13 @@
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/components/AlarmModal_controller.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/components/AlarmModal_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/KegiatanModel.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/KegiatanModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
 
 // [MODIFIKASI] Import AlarmModal
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/components/AlarmModal_view.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/components/AlarmModal_view.dart';
 
 class KegiatanCard extends StatelessWidget {
   final KegiatanModel item;

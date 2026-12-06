@@ -3,7 +3,7 @@ import 'dart:io'; // Penting untuk GZipCodec
 import 'package:flutter/services.dart'; // Untuk rootBundle
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/models/AsmaulHusna/AsmaulHusna_model.dart';
+import 'package:aisyiyah_smartlife/my_quran/models/AsmaulHusna/AsmaulHusna_model.dart';
 
 class AsmaulHusna_controller extends GetxController {
   // Data Asli (Master)

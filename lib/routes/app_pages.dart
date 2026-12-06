@@ -1,72 +1,76 @@
-import 'package:aisyiyah_smartlife/modules/donasi/bindings/DetailDonasi_binding.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/bindings/Donasi_binding.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/bindings/KelolaDonasi_binding.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/bindings/RiwayatDonasi_binding.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/views/DetailDonasi_view.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/views/Donasi_view.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/views/KelolaDonasi_view.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/views/RiwayatDonasi_view.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/bindings/QuranAudioPlayer/QuranAudioDownloader_binding.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/bindings/QuranAudioPlayer/QuranAudioPlayer_binding.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/QuranAudioPlayer/QuranAudioDownloader_view.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/QuranAudioPlayer/QuranAudioList_view.dart';
-import 'package:aisyiyah_smartlife/modules/profile/bindings/DetailStats_binding.dart';
-import 'package:aisyiyah_smartlife/modules/profile/bindings/EditProfile_bindings.dart';
-import 'package:aisyiyah_smartlife/modules/profile/views/DetailStats_view.dart';
-import 'package:aisyiyah_smartlife/modules/profile/views/EditProfile_view.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/bindings/KelolaUmkm_binding.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/controllers/KelolaUmkm_controller.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/views/KelolaUmkm_view.dart';
+import 'package:aisyiyah_smartlife/donasi/bindings/DetailDonasi_binding.dart';
+import 'package:aisyiyah_smartlife/donasi/bindings/Donasi_binding.dart';
+import 'package:aisyiyah_smartlife/donasi/bindings/KelolaDonasi_binding.dart';
+import 'package:aisyiyah_smartlife/donasi/bindings/RiwayatDonasi_binding.dart';
+import 'package:aisyiyah_smartlife/donasi/views/DetailDonasi_view.dart';
+import 'package:aisyiyah_smartlife/donasi/views/Donasi_view.dart';
+import 'package:aisyiyah_smartlife/donasi/views/KelolaDonasi_view.dart';
+import 'package:aisyiyah_smartlife/donasi/views/RiwayatDonasi_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/bindings/QuranAudioPlayer/QuranAudioDownloader_binding.dart';
+import 'package:aisyiyah_smartlife/my_quran/bindings/QuranAudioPlayer/QuranAudioPlayer_binding.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/QuranAudioPlayer/QuranAudioDownloader_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/QuranAudioPlayer/QuranAudioList_view.dart';
+import 'package:aisyiyah_smartlife/profile/bindings/DetailStats_binding.dart';
+import 'package:aisyiyah_smartlife/profile/bindings/EditProfile_bindings.dart';
+import 'package:aisyiyah_smartlife/profile/views/DetailStats_view.dart';
+import 'package:aisyiyah_smartlife/profile/views/EditProfile_view.dart';
+import 'package:aisyiyah_smartlife/umkm/bindings/KelolaUmkm_binding.dart';
+import 'package:aisyiyah_smartlife/umkm/controllers/KelolaUmkm_controller.dart';
+import 'package:aisyiyah_smartlife/umkm/views/KelolaUmkm_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 // Auth & Initial
-import 'package:aisyiyah_smartlife/modules/splash_screen/bindings/splashscreen_binding.dart';
-import 'package:aisyiyah_smartlife/modules/login/bindings/login_binding.dart';
-import 'package:aisyiyah_smartlife/modules/signup/bindings/signup_binding.dart';
+import 'package:aisyiyah_smartlife/splash_screen/bindings/splashscreen_binding.dart';
+import 'package:aisyiyah_smartlife/login/bindings/login_binding.dart';
+import 'package:aisyiyah_smartlife/signup/bindings/signup_binding.dart';
+import 'package:aisyiyah_smartlife/forgot_password/bindings/forgot_password_binding.dart';
 
 // Home & Main Features
-import 'package:aisyiyah_smartlife/modules/home/bindings/home_binding.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/bindings/jadwal_kegiatan_binding.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/bindings/MyQuran_binding.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/bindings/umkm_binding.dart';
-import 'package:aisyiyah_smartlife/modules/profile/bindings/Profile_binding.dart';
+import 'package:aisyiyah_smartlife/home/bindings/home_binding.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/bindings/jadwal_kegiatan_binding.dart';
+import 'package:aisyiyah_smartlife/my_quran/bindings/MyQuran_binding.dart';
+import 'package:aisyiyah_smartlife/umkm/bindings/umkm_binding.dart';
+import 'package:aisyiyah_smartlife/profile/bindings/Profile_binding.dart';
 
 // Details
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/bindings/DetailKegiatan_binding.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/bindings/detailUmkm_binding.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/bindings/DetailKegiatan_binding.dart';
+import 'package:aisyiyah_smartlife/umkm/bindings/detailUmkm_binding.dart';
 
 // MyQuran Sub-features
-import 'package:aisyiyah_smartlife/modules/my_quran/bindings/AsmaulHusna/AsmaulHusna_binding.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/bindings/BacaQuran/Quran_binding.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/bindings/JadwalSholat/jadwal_sholat_binding.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/bindings/KalenderHijriyah/KalenderHijriyah_binding.dart';
+import 'package:aisyiyah_smartlife/my_quran/bindings/AsmaulHusna/AsmaulHusna_binding.dart';
+import 'package:aisyiyah_smartlife/my_quran/bindings/BacaQuran/Quran_binding.dart';
+import 'package:aisyiyah_smartlife/my_quran/bindings/JadwalSholat/jadwal_sholat_binding.dart';
+import 'package:aisyiyah_smartlife/my_quran/bindings/KalenderHijriyah/KalenderHijriyah_binding.dart';
 
 
 // ===== VIEWS =====
 // Auth & Initial
-import 'package:aisyiyah_smartlife/modules/splash_screen/views/splashscreen_view.dart';
-import 'package:aisyiyah_smartlife/modules/login/views/login_view.dart';
-import 'package:aisyiyah_smartlife/modules/signup/views/signup_view.dart';
+import 'package:aisyiyah_smartlife/splash_screen/views/splashscreen_view.dart';
+import 'package:aisyiyah_smartlife/login/views/login_view.dart';
+import 'package:aisyiyah_smartlife/signup/views/signup_view.dart';
+import 'package:aisyiyah_smartlife/forgot_password/views/forgot_password_view.dart';
+import 'package:aisyiyah_smartlife/forgot_password/views/verify_otp_view.dart';
+import 'package:aisyiyah_smartlife/forgot_password/views/reset_password_view.dart';
 
 // Home & Main Features
-import 'package:aisyiyah_smartlife/modules/home/views/home_view.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/jadwal_kegiatan_view.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/MyQuran_view.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/views/umkm_view.dart';
-import 'package:aisyiyah_smartlife/modules/profile/views/Profile_view.dart';
+import 'package:aisyiyah_smartlife/home/views/home_view.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/jadwal_kegiatan_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/MyQuran_view.dart';
+import 'package:aisyiyah_smartlife/umkm/views/umkm_view.dart';
+import 'package:aisyiyah_smartlife/profile/views/Profile_view.dart';
 
 
 // Details
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/views/DetailKegiatan_view.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/views/detailUmkm_view.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/views/DetailKegiatan_view.dart';
+import 'package:aisyiyah_smartlife/umkm/views/detailUmkm_view.dart';
 
 // MyQuran Sub-features
-import 'package:aisyiyah_smartlife/modules/my_quran/views/AsmaulHusna/AsmaulHusna.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/BacaQuran/QuranList_view.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/JadwalSholat/JadwalSholat_view.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/KalenderHijriyah/KalenderHijriyah_view.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/views/BacaQuran/QuranDetail_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/AsmaulHusna/AsmaulHusna.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/BacaQuran/QuranList_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/JadwalSholat/JadwalSholat_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/KalenderHijriyah/KalenderHijriyah_view.dart';
+import 'package:aisyiyah_smartlife/my_quran/views/BacaQuran/QuranDetail_view.dart';
 
 part 'app_routes.dart';
 
@@ -94,6 +98,19 @@ class AppPages {
       name: _Paths.SIGNUP,
       page: () => const SignUp_view(),
       binding: SignUpBinding(),
+    ),
+    GetPage(
+      name: _Paths.FORGOT_PASSWORD,
+      page: () => const ForgotPasswordView(),
+      binding: ForgotPasswordBinding(),
+    ),
+    GetPage(
+      name: _Paths.VERIFY_OTP,
+      page: () => const VerifyOtpView(),
+    ),
+    GetPage(
+      name: _Paths.RESET_PASSWORD,
+      page: () => const ResetPasswordView(),
     ),
 
 

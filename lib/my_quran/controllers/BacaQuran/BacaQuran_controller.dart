@@ -1,11 +1,11 @@
 
-import 'package:aisyiyah_smartlife/modules/my_quran/controllers/BacaQuran/components/BookmarkManager.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/controllers/BacaQuran/components/LastReadManager.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/controllers/BacaQuran/components/QuranAudioManager.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/controllers/BacaQuran/components/QuranSearchManager.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/models/BacaQuran/components/AyatModel.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/models/BacaQuran/components/SurahModel.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/service/QuranService.dart';
+import 'package:aisyiyah_smartlife/my_quran/controllers/BacaQuran/components/BookmarkManager.dart';
+import 'package:aisyiyah_smartlife/my_quran/controllers/BacaQuran/components/LastReadManager.dart';
+import 'package:aisyiyah_smartlife/my_quran/controllers/BacaQuran/components/QuranAudioManager.dart';
+import 'package:aisyiyah_smartlife/my_quran/controllers/BacaQuran/components/QuranSearchManager.dart';
+import 'package:aisyiyah_smartlife/my_quran/models/BacaQuran/components/AyatModel.dart';
+import 'package:aisyiyah_smartlife/my_quran/models/BacaQuran/components/SurahModel.dart';
+import 'package:aisyiyah_smartlife/my_quran/service/QuranService.dart';
 import 'package:get/get.dart';
 
 

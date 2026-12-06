@@ -1,4 +1,6 @@
-import 'package:aisyiyah_smartlife/modules/donasi/views/XenditWebView_view.dart';
+import 'package:aisyiyah_smartlife/core/services/ConnectivityService.dart';
+import 'package:aisyiyah_smartlife/core/services/analytics/AnalyticsService.dart';
+import 'package:aisyiyah_smartlife/donasi/views/XenditWebView_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -23,20 +25,38 @@ class DetailDonasi_controller extends GetxController {
     if (donasiId.isNotEmpty) {
       fetchDetail();
     }
+
+    // Refresh when online
+    ever(Get.find<ConnectivityService>().isConnected, (bool connected) {
+      if (connected && data.value == null) {
+        fetchDetail();
+      }
+    });
   }
 
   Future<void> fetchDetail() async {
     try {
+      if (!Get.find<ConnectivityService>().isConnected.value) {
+        loading.value = false;
+        return;
+      }
+
       loading.value = true;
       final response = await _supabase
           .from('donasi_rk')
-          .select()
+          .select('*, profiles(nama_depan, nama_belakang, foto_profile)')
           .eq('id', donasiId)
-          .single();
+          .single()
+          .timeout(const Duration(seconds: 2));
 
       data.value = response;
+
+      // Log Analytics
+      if (response != null) {
+        Get.find<AnalyticsService>().logClickDonation(donasiId, response['nama'] ?? 'Unknown');
+      }
     } catch (e) {
-      Get.snackbar("Error", "Gagal memuat detail donasi");
+      print("Error detail donasi: $e");
     } finally {
       loading.value = false;
     }
@@ -100,8 +120,11 @@ class DetailDonasi_controller extends GetxController {
       // await launchUrl(Uri.parse(invoiceUrl), mode: LaunchMode.externalApplication);
 
       // Opsi B: Buka di WebView dalam Aplikasi (Lebih Seamless)
-      Get.to(() => XenditWebView_view(url: invoiceUrl));
-
+      Get.to(() => XenditWebView_view(
+            url: invoiceUrl,
+            donationName: data.value!['nama'] ?? 'Unknown',
+            amount: inputAmount,
+          ));
     } catch (e) {
       Get.snackbar("Gagal", "Gagal memproses pembayaran: $e",
           backgroundColor: Colors.red, colorText: Colors.white);

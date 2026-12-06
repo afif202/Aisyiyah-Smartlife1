@@ -1,9 +1,12 @@
+import 'package:aisyiyah_smartlife/components/button/Button_Nav.dart';
+import 'package:aisyiyah_smartlife/components/empty/EmptyState_view.dart';
 import 'package:aisyiyah_smartlife/components/search/SearchAndFilter.dart';
+import 'package:aisyiyah_smartlife/core/services/ConnectivityService.dart';
 import 'package:aisyiyah_smartlife/core/utils/Pick_location.dart';
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/controllers/Donasi_controller.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/views/RiwayatDonasi_view.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/views/components/CardDonasi.dart';
+import 'package:aisyiyah_smartlife/donasi/controllers/Donasi_controller.dart';
+import 'package:aisyiyah_smartlife/donasi/views/RiwayatDonasi_view.dart';
+import 'package:aisyiyah_smartlife/donasi/views/components/CardDonasi.dart';
 import 'package:aisyiyah_smartlife/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -40,23 +43,12 @@ class Donasi_view extends GetView<Donasi_controller> {
           backgroundColor: AppColors.green_1,
           centerTitle: true,
           actions: [
-            Obx(() => controller.isPimpinan.value
-                ? IconButton(
-                    icon: const Icon(Icons.assignment_turned_in_outlined, color: Colors.white),
-                    tooltip: 'Kelola Donasi',
-                    onPressed: () {
-                      // Navigasi ke Halaman Kelola Donasi
-                      // Get.toNamed(Routes.KELOLADONASI);
-                    },
-                  )
-                : const SizedBox.shrink()),
-            IconButton(
-              icon: const Icon(Icons.shopping_cart_checkout, color: Colors.white),
-              onPressed: () {
-                // Navigasi ke Halaman Riwayat Transaksi
-                Get.to(() => RiwayatDonasi_view());
-              },
+            ButtonNav_h1(
+              icon: Icons.shopping_cart_checkout,
+              label: "Riwayat",
+              onTap: () => Get.to(() => RiwayatDonasi_view()),
             ),
+            const SizedBox(width: 8),
           ],
         ),
         body: Column(
@@ -69,8 +61,13 @@ class Donasi_view extends GetView<Donasi_controller> {
                     : controller.donasiList;
 
                 if (dataList.isEmpty) {
-                  return Center(
-                    child: Text("Belum ada program donasi", style: GoogleFonts.poppins()),
+                  return EmptyState_view(
+                    title: "Belum ada program donasi",
+                    message: controller.hasActiveFilter
+                        ? "Tidak ada program donasi yang sesuai dengan filter Anda"
+                        : "Program donasi belum tersedia saat ini",
+                    icon: controller.hasActiveFilter ? Icons.search_off : Icons.volunteer_activism_outlined,
+                    onRetry: Get.find<ConnectivityService>().isConnected.value ? () => controller.fetchDonasi() : null,
                   );
                 }
 
@@ -86,7 +83,7 @@ class Donasi_view extends GetView<Donasi_controller> {
                         crossAxisCount: crossCount,
                         crossAxisSpacing: 16,
                         mainAxisSpacing: 16,
-                        mainAxisExtent: 145, // Tinggi fixed sesuai tinggi CardDonasi + margin
+                        mainAxisExtent: 155, // Tinggi fixed sesuai tinggi CardDonasi (termasuk timestamp & status)
                       ),
                       itemBuilder: (context, index) =>
                           CardDonasi(data: dataList[index], isHistory: false),
@@ -98,13 +95,12 @@ class Donasi_view extends GetView<Donasi_controller> {
           ],
         ),
         floatingActionButton: Obx(() => controller.isPimpinan.value
-            ? FloatingActionButton(
-                onPressed: () {
-                  // Navigasi ke Halaman Kelola Donasi
-                  Get.toNamed(Routes.KELOLADONASI);
-                },
-                backgroundColor: AppColors.green_1,
-                child: const Icon(Icons.add, color: Colors.white),
+            ? ButtonNav_h2(
+                icon: Icons.add,
+                label: "Tambah Donasi",
+                onTap: () => Get.toNamed(Routes.KELOLADONASI),
+                color: AppColors.green_1,
+                isActive: true,
               )
             : const SizedBox.shrink()),
       );

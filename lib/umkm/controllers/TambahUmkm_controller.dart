@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'package:aisyiyah_smartlife/modules/umkm/controllers/KelolaUmkm_controller.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/model/Umkm_model.dart';
+import 'package:aisyiyah_smartlife/umkm/controllers/KelolaUmkm_controller.dart';
+import 'package:aisyiyah_smartlife/umkm/model/Umkm_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';

@@ -1,6 +1,6 @@
 
-import 'package:aisyiyah_smartlife/modules/my_quran/models/Ensiklopedi%20Hadist/HadistDetail_model.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/service/EnsiklopediaHadist_service.dart';
+import 'package:aisyiyah_smartlife/my_quran/models/Ensiklopedi%20Hadist/HadistDetail_model.dart';
+import 'package:aisyiyah_smartlife/my_quran/service/EnsiklopediaHadist_service.dart';
 import 'package:get/get.dart';
 
 class HadistDetail_controller extends GetxController {

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 620" width="680" height="620" font-family="Arial, Helvetica, sans-serif" font-size="11">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="340" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">Flowchart — Splashscreen_controller._checkLoginStatus()</text>
+
+  <!-- Start -->
+  <rect x="275" y="42" width="130" height="32" rx="16" ry="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="340" y="62" text-anchor="middle" font-weight="bold" fill="#000000">Mulai</text>
+
+  <!-- Node 1: Process -->
+  <rect x="190" y="100" width="300" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="200" y="116" font-weight="bold" fill="#000000">[1]</text>
+  <text x="340" y="121" text-anchor="middle" fill="#000000">Ambil SharedPreferences (prefs)</text>
+  <text x="340" y="139" text-anchor="middle" fill="#000000">Baca isLoggedIn, email; init NotificationService</text>
+
+  <!-- Node 2: Decision isLoggedIn -->
+  <polygon points="340,182 440,222 340,262 240,222" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="340" y="217" text-anchor="middle" font-weight="bold" fill="#000000">[2]</text>
+  <text x="340" y="233" text-anchor="middle" fill="#000000">isLoggedIn == true?</text>
+
+  <!-- Node 3: Decision email != null -->
+  <polygon points="210,295 305,335 210,375 115,335" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="210" y="330" text-anchor="middle" font-weight="bold" fill="#000000">[3]</text>
+  <text x="210" y="346" text-anchor="middle" fill="#000000">email != null?</text>
+
+  <!-- Node 4: HOME -->
+  <rect x="25" y="425" width="195" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="34" y="441" font-weight="bold" fill="#000000">[4]</text>
+  <text x="122" y="446" text-anchor="middle" fill="#000000">Get.offAllNamed(HOME)</text>
+  <text x="122" y="464" text-anchor="middle" fill="#000000">checkTerminatedNotification()</text>
+
+  <!-- Node 5: MY_QURAN (Guest) -->
+  <rect x="245" y="425" width="190" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="254" y="441" font-weight="bold" fill="#000000">[5]</text>
+  <text x="340" y="449" text-anchor="middle" fill="#000000">Get.offAllNamed(MY_QURAN)</text>
+  <text x="340" y="465" text-anchor="middle" font-size="10" fill="#000000">(Akses Peran Tamu)</text>
+
+  <!-- Node 6: LOGIN -->
+  <rect x="465" y="425" width="190" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="474" y="441" font-weight="bold" fill="#000000">[6]</text>
+  <text x="560" y="449" text-anchor="middle" fill="#000000">Get.offAllNamed(LOGIN)</text>
+  <text x="560" y="465" text-anchor="middle" font-size="10" fill="#000000">(Belum Autentikasi)</text>
+
+  <!-- Node 7: End -->
+  <rect x="275" y="545" width="130" height="36" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="340" y="567" text-anchor="middle" font-weight="bold" fill="#000000">[7] Selesai</text>
+
+  <!-- Arrows -->
+  <line x1="340" y1="74" x2="340" y2="99" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="154" x2="340" y2="181" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 2 -> 3 (Ya) -->
+  <polyline points="240,222 210,222 210,294" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="218" y="215" font-weight="bold" fill="#000000">Ya</text>
+
+  <!-- 2 -> 6 (Tidak) -->
+  <polyline points="440,222 560,222 560,424" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="455" y="215" font-weight="bold" fill="#000000">Tidak</text>
+
+  <!-- 3 -> 4 (Ya) -->
+  <polyline points="115,335 122,335 122,424" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="128" y="395" font-weight="bold" fill="#000000">Ya</text>
+
+  <!-- 3 -> 5 (Tidak) -->
+  <polyline points="305,335 340,335 340,424" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="348" y="395" font-weight="bold" fill="#000000">Tidak</text>
+
+  <!-- 4, 5, 6 -> 7 -->
+  <polyline points="122,479 122,515 340,515 340,544" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="340" y1="479" x2="340" y2="544" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="560,479 560,515 340,515" fill="none" stroke="#000000" stroke-width="1.5"/>
+</svg>

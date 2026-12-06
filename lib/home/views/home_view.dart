@@ -1,8 +1,8 @@
-import 'package:aisyiyah_smartlife/modules/home/controllers/home_controller.dart';
-import 'package:aisyiyah_smartlife/modules/home/views/components/Button/Button_featureMenuHome.dart';
-import 'package:aisyiyah_smartlife/modules/home/views/components/Card/Card_jadwalSection.dart';
-import 'package:aisyiyah_smartlife/modules/home/views/components/Card/Card_header.dart';
-import 'package:aisyiyah_smartlife/modules/home/views/components/Card/Card_userProfile.dart';
+import 'package:aisyiyah_smartlife/home/controllers/home_controller.dart';
+import 'package:aisyiyah_smartlife/home/views/components/Button/Button_featureMenuHome.dart';
+import 'package:aisyiyah_smartlife/home/views/components/Card/Card_jadwalSection.dart';
+import 'package:aisyiyah_smartlife/home/views/components/Card/Card_header.dart';
+import 'package:aisyiyah_smartlife/home/views/components/Card/Card_userProfile.dart';
 import 'package:aisyiyah_smartlife/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

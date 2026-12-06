@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/service/KalenderHijriyah_service.dart';
-import 'package:aisyiyah_smartlife/modules/my_quran/models/Kalender Hijriyah/KalenderHijriyah_model.dart';
+import 'package:aisyiyah_smartlife/my_quran/service/KalenderHijriyah_service.dart';
+import 'package:aisyiyah_smartlife/my_quran/models/Kalender Hijriyah/KalenderHijriyah_model.dart';
 
 class KalenderHijriyah_controller extends GetxController {
   final KalenderHijriyah_service _service = KalenderHijriyah_service();

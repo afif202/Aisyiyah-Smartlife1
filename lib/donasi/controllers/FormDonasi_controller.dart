@@ -16,6 +16,8 @@ class FormDonasi_controller extends GetxController {
   var selectedImage = Rxn<File>();
   var currentImageUrl = ''.obs;
 
+  var currentStep = 1.obs;
+
   String? editId;
 
   @override
@@ -24,6 +26,43 @@ class FormDonasi_controller extends GetxController {
     // Ambil data dari arguments jika sedang mode EDIT
     if (Get.arguments != null && Get.arguments is Map<String, dynamic>) {
       initFormData(Get.arguments);
+    }
+  }
+
+  void nextStep() {
+    if (currentStep.value == 1) {
+      // Validasi Gambar (Wajib)
+      if (selectedImage.value == null && currentImageUrl.value.isEmpty) {
+        Get.snackbar("Validasi", "Foto program donasi wajib diunggah",
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+
+      final nama = namaController.text.trim();
+      if (nama.isEmpty) {
+        Get.snackbar("Info", "Nama program harus diisi");
+        return;
+      }
+      if (nama.length < 3 || nama.length > 50) {
+        Get.snackbar("Validasi", "Nama program harus antara 3 sampai 50 karakter",
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+
+      final deskripsi = deskripsiController.text.trim();
+      if (deskripsi.isNotEmpty && deskripsi.length < 10) {
+        Get.snackbar("Validasi", "Jika diisi, deskripsi program minimal 10 karakter",
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+
+      currentStep.value = 2;
+    }
+  }
+
+  void previousStep() {
+    if (currentStep.value > 1) {
+      currentStep.value--;
     }
   }
 
@@ -49,9 +88,50 @@ class FormDonasi_controller extends GetxController {
   Future<void> saveDonasi() async {
     if (isLoading.value) return; // Mencegah double click
     
-    if (namaController.text.isEmpty) {
+    // Validasi Gambar (Wajib)
+    if (selectedImage.value == null && currentImageUrl.value.isEmpty) {
+      Get.snackbar("Validasi", "Foto program donasi wajib diunggah",
+          backgroundColor: Colors.red, colorText: Colors.white);
+      return;
+    }
+
+    final nama = namaController.text.trim();
+    if (nama.isEmpty) {
       Get.snackbar("Peringatan", "Nama donasi wajib diisi", backgroundColor: Colors.orange, colorText: Colors.white);
       return;
+    }
+
+    if (nama.length < 3 || nama.length > 50) {
+      Get.snackbar("Validasi", "Nama program harus antara 3 sampai 50 karakter",
+          backgroundColor: Colors.red, colorText: Colors.white);
+      return;
+    }
+
+    final deskripsi = deskripsiController.text.trim();
+    if (deskripsi.isNotEmpty && deskripsi.length < 10) {
+      Get.snackbar("Validasi", "Jika diisi, deskripsi program minimal 10 karakter",
+          backgroundColor: Colors.red, colorText: Colors.white);
+      return;
+    }
+
+    if (fixAmount.value) {
+      final nominalStr = nominalController.text.trim();
+      if (nominalStr.isEmpty) {
+        Get.snackbar("Validasi", "Nominal wajib diisi jika nominal tetap aktif",
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+      if (!RegExp(r'^[0-9]+$').hasMatch(nominalStr)) {
+        Get.snackbar("Validasi", "Nominal harus berupa angka",
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
+      final nominalValue = double.tryParse(nominalStr) ?? -1;
+      if (nominalValue < 0) {
+        Get.snackbar("Validasi", "Nominal minimal 0",
+            backgroundColor: Colors.red, colorText: Colors.white);
+        return;
+      }
     }
 
     isLoading.value = true;
@@ -76,9 +156,9 @@ class FormDonasi_controller extends GetxController {
       }
 
       final data = {
-        'nama': namaController.text,
-        'deskripsi': deskripsiController.text,
-        'nominal': double.tryParse(nominalController.text) ?? 0,
+        'nama': nama,
+        'deskripsi': deskripsiController.text.trim(),
+        'nominal': double.tryParse(nominalController.text.trim()) ?? 0,
         'fix_amount': fixAmount.value,
         'gambar': imageUrl,
         'profiles_id': user.id,

@@ -1,5 +1,5 @@
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/umkm/views/components/CardUmkm.dart';
+import 'package:aisyiyah_smartlife/umkm/views/components/CardUmkm.dart';
 import 'package:aisyiyah_smartlife/core/utils/Pick_location.dart';
 import 'package:aisyiyah_smartlife/routes/app_pages.dart';
 import 'package:flutter/material.dart';

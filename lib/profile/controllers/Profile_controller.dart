@@ -1,16 +1,20 @@
+import 'package:aisyiyah_smartlife/core/services/ConnectivityService.dart';
+import 'package:aisyiyah_smartlife/core/services/analytics/AnalyticsService.dart';
 import 'package:aisyiyah_smartlife/core/services/notification/NotificationService.dart';
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
 import 'package:aisyiyah_smartlife/routes/app_pages.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
-import 'package:aisyiyah_smartlife/modules/home/controllers/home_controller.dart';
+import 'package:aisyiyah_smartlife/home/controllers/home_controller.dart';
 
 class Profile_controller extends GetxController {
   final supabase = Supabase.instance.client;
   final HomeController homeController = Get.find<HomeController>();
   final NotificationService notificationService = NotificationService();
+  final Box _cacheBox = Hive.box('profile_cache');
 
   var isLoading = false.obs;
   var statsList = <Map<String, dynamic>>[].obs;
@@ -30,11 +34,55 @@ class Profile_controller extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    loadCachedData();
     // Panggil stats dashboard
     fetchDashboardStats();
 
     // Panggil data user dulu -> baru panggil layanan
     fetchUserContext();
+
+    // Refresh when online
+    ever(Get.find<ConnectivityService>().isConnected, (bool connected) {
+      if (connected && statsList.isEmpty) {
+        fetchDashboardStats();
+        fetchUserContext();
+      }
+    });
+  }
+
+  void loadCachedData() {
+    final cachedStats = _cacheBox.get('dashboard_stats');
+    if (cachedStats != null && cachedStats is List) {
+      statsList.assignAll(
+        cachedStats.map((e) => Map<String, dynamic>.from(e as Map)).toList(),
+      );
+    }
+
+    final cachedLayanan = _cacheBox.get('layanan_data');
+    if (cachedLayanan != null && cachedLayanan is Map) {
+      final data = Map<String, dynamic>.from(cachedLayanan);
+      layananWilayahList.assignAll(
+        (data['wilayah'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)).toList(),
+      );
+      layananDaerahList.assignAll(
+        (data['daerah'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)).toList(),
+      );
+      layananCabangList.assignAll(
+        (data['cabang'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)).toList(),
+      );
+      layananRantingList.assignAll(
+        (data['ranting'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)).toList(),
+      );
+    }
+
+    final cachedContext = _cacheBox.get('user_context');
+    if (cachedContext != null && cachedContext is Map) {
+      final ctx = Map<String, dynamic>.from(cachedContext);
+      userWilayahId = ctx['wilayah_id'];
+      userDaerahId = ctx['daerah_id'];
+      userCabangId = ctx['cabang_id'];
+      userRantingId = ctx['ranting_id'];
+    }
   }
 
   /// 1. AMBIL DATA PROFIL USER TERLEBIH DAHULU
@@ -42,22 +90,30 @@ class Profile_controller extends GetxController {
   /// sebelum melakukan query ke tabel layanan.
   Future<void> fetchUserContext() async {
     try {
+      if (!Get.find<ConnectivityService>().isConnected.value) return;
+
       final user = supabase.auth.currentUser;
       if (user == null) return;
 
-      // Asumsi: Ada tabel 'users' atau 'profiles' yang menyimpan detail lokasi user
-      // Sesuaikan nama tabel ('users') dan nama kolom dengan database Anda
       final response = await supabase
           .from('profiles')
           .select('wilayah_id, daerah_id, cabang_id, ranting_id')
           .eq('id', user.id)
-          .single();
+          .single()
+          .timeout(const Duration(seconds: 2));
 
       if (response != null) {
         userWilayahId = response['wilayah_id']?.toString();
         userDaerahId = response['daerah_id']?.toString();
         userCabangId = response['cabang_id']?.toString();
         userRantingId = response['ranting_id']?.toString();
+
+        await _cacheBox.put('user_context', {
+          'wilayah_id': userWilayahId,
+          'daerah_id': userDaerahId,
+          'cabang_id': userCabangId,
+          'ranting_id': userRantingId,
+        });
 
         // Setelah ID didapatkan, baru ambil data layanan
         fetchLayananData();
@@ -69,17 +125,21 @@ class Profile_controller extends GetxController {
 
   Future<void> fetchDashboardStats() async {
     try {
+      if (!Get.find<ConnectivityService>().isConnected.value) return;
+
       final user = supabase.auth.currentUser;
       if (user == null) return;
 
       final response = await supabase.rpc(
           'get_dashboard_stats',
           params: {'request_user_id': user.id}
-      );
+      ).timeout(const Duration(seconds: 2));
 
       if (response != null) {
         List<dynamic> data = response;
-        statsList.assignAll(data.map((e) => e as Map<String, dynamic>).toList());
+        final list = data.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+        statsList.assignAll(list);
+        await _cacheBox.put('dashboard_stats', list);
       }
     } catch (e) {
       print("Error fetching stats via RPC: $e");
@@ -88,10 +148,7 @@ class Profile_controller extends GetxController {
 
   Future<void> fetchLayananData() async {
     try {
-      layananWilayahList.clear();
-      layananDaerahList.clear();
-      layananCabangList.clear();
-      layananRantingList.clear();
+      if (!Get.find<ConnectivityService>().isConnected.value) return;
 
       List<String> conditions = [];
 
@@ -127,12 +184,19 @@ class Profile_controller extends GetxController {
       final response = await supabase
           .from('layanan')
           .select()
-          .or(conditions.join(',')); // Gabungkan dengan koma untuk logika OR
+          .or(conditions.join(','))
+          .timeout(const Duration(seconds: 2));
 
       final List<dynamic> data = response as List<dynamic>;
 
-      // Grouping Data ke List masing-masing
-      for (var item in data) {
+      layananWilayahList.clear();
+      layananDaerahList.clear();
+      layananCabangList.clear();
+      layananRantingList.clear();
+
+      // Grouping Data ke List masing-masing dengan casting yang aman
+      for (var rawItem in data) {
+        final item = Map<String, dynamic>.from(rawItem as Map);
         if (item['ranting_id'] != null) {
           layananRantingList.add(item);
         } else if (item['cabang_id'] != null) {
@@ -143,6 +207,13 @@ class Profile_controller extends GetxController {
           layananWilayahList.add(item);
         }
       }
+
+      await _cacheBox.put('layanan_data', {
+        'wilayah': layananWilayahList.toList(),
+        'daerah': layananDaerahList.toList(),
+        'cabang': layananCabangList.toList(),
+        'ranting': layananRantingList.toList(),
+      });
     } catch (e) {
       print("Error fetching layanan: $e");
     }
@@ -153,6 +224,7 @@ class Profile_controller extends GetxController {
     final prefs = await SharedPreferences.getInstance();
 
     try {
+      Get.find<AnalyticsService>().logLogout();
       await notificationService.unsubscribeFromAllTopics();
       await supabase.auth.signOut();
 

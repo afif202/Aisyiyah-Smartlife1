@@ -1,9 +1,9 @@
 import 'package:aisyiyah_smartlife/core/utils/SafePrint.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/ProfileModel.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/RegionModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/jadwal_kegiatan_controller.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/ProfileModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/RegionModel.dart';
 import 'package:get/get.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/KegiatanModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/KegiatanModel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 enum DateFilterType { all, today, tomorrow, thisWeek, customDays, dateRange }

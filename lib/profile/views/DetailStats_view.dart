@@ -1,5 +1,5 @@
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/profile/controllers/DetailStats_controller.dart';
+import 'package:aisyiyah_smartlife/profile/controllers/DetailStats_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';

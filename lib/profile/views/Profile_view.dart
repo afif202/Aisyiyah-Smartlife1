@@ -1,9 +1,9 @@
 import 'package:aisyiyah_smartlife/components/button/Button_PrimaryButton.dart';
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/home/controllers/home_controller.dart';
-import 'package:aisyiyah_smartlife/modules/home/views/components/Card/Card_userProfile.dart';
-import 'package:aisyiyah_smartlife/modules/profile/controllers/Profile_controller.dart';
-import 'package:aisyiyah_smartlife/modules/profile/views/components/LayananCard.dart';
+import 'package:aisyiyah_smartlife/home/controllers/home_controller.dart';
+import 'package:aisyiyah_smartlife/home/views/components/Card/Card_userProfile.dart';
+import 'package:aisyiyah_smartlife/profile/controllers/Profile_controller.dart';
+import 'package:aisyiyah_smartlife/profile/views/components/LayananCard.dart';
 import 'package:aisyiyah_smartlife/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

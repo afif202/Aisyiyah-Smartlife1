@@ -1,5 +1,5 @@
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/modules/donasi/controllers/DetailDonasi_controller.dart';
+import 'package:aisyiyah_smartlife/donasi/controllers/DetailDonasi_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -98,6 +98,46 @@ class DetailDonasi_view extends GetView<DetailDonasi_controller> {
                     ),
 
                     const SizedBox(height: 24),
+                    
+                    // Pembuat / Penyelenggara
+                    Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 20,
+                          backgroundColor: AppColors.green_1.withOpacity(0.1),
+                          backgroundImage: data['profiles']?['foto'] != null
+                              ? NetworkImage(data['profiles']['foto'])
+                              : null,
+                          child: data['profiles']?['foto'] == null
+                              ? const Icon(Icons.person, color: AppColors.green_1)
+                              : null,
+                        ),
+                        const SizedBox(width: 12),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              data['profiles'] != null
+                                  ? "${data['profiles']['nama_depan'] ?? ''} ${data['profiles']['nama_belakang'] ?? ''}".trim()
+                                  : 'Anonim',
+                              style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                              ),
+                            ),
+                            Text(
+                              "Penyelenggara Program",
+                              style: GoogleFonts.poppins(
+                                fontSize: 12,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 16),
                     const Divider(),
                     const SizedBox(height: 16),
 
@@ -137,25 +177,28 @@ class DetailDonasi_view extends GetView<DetailDonasi_controller> {
             color: Colors.white,
             boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10, offset: Offset(0,-5))],
           ),
-          child: ElevatedButton(
-            onPressed: () {
-              // Panggil fungsi pembayaran
-              // controller.bayarDonasi(data);
-            },
+          child: Obx(() => ElevatedButton(
+            onPressed: controller.isPaying.value ? null : () => controller.bayarDonasi(),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.green_1,
               padding: const EdgeInsets.symmetric(vertical: 16),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
-            child: Text(
-              "Donasi Sekarang",
-              style: GoogleFonts.poppins(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white
-              ),
-            ),
-          ),
+            child: controller.isPaying.value
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                  )
+                : Text(
+                    "Donasi Sekarang",
+                    style: GoogleFonts.poppins(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white
+                    ),
+                  ),
+          )),
         ),
       );
     });

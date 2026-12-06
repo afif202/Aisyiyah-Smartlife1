@@ -7,9 +7,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/KegiatanModel.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/models/ProfileModel.dart';
-import 'package:aisyiyah_smartlife/modules/jadwalKegiatan/controllers/components/JadwalKegiatanOtomatisModal.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/KegiatanModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/models/ProfileModel.dart';
+import 'package:aisyiyah_smartlife/jadwalKegiatan/controllers/components/JadwalKegiatanOtomatisModal.dart';
 
 class ExportExcelController extends GetxController {
   final supabase = Supabase.instance.client;
