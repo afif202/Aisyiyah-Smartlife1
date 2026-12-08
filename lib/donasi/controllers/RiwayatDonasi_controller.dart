@@ -5,7 +5,14 @@ import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class RiwayatDonasi_controller extends GetxController {
-  final _supabase = Supabase.instance.client;
+  final SupabaseClient _supabase;
+  final void Function(String url)? _openWebView;
+
+  RiwayatDonasi_controller({
+    SupabaseClient? supabaseClient,
+    void Function(String url)? openWebView,
+  })  : _supabase = supabaseClient ?? Supabase.instance.client,
+        _openWebView = openWebView;
 
   var riwayatList = <Map<String, dynamic>>[].obs;
   var isLoading = true.obs;
@@ -50,7 +57,11 @@ class RiwayatDonasi_controller extends GetxController {
   /// Dipanggil saat tombol "Lanjut Bayar" diklik di CardDonasi
   void continuePayment(String? paymentLink) {
     if (paymentLink != null && paymentLink.isNotEmpty) {
-      Get.to(() => XenditWebView_view(url: paymentLink));
+      if (_openWebView != null) {
+        _openWebView!(paymentLink);
+      } else {
+        Get.to(() => XenditWebView_view(url: paymentLink));
+      }
     } else {
       Get.snackbar("Gagal", "Link pembayaran tidak valid atau kadaluarsa",
           backgroundColor: Colors.red, colorText: Colors.white);

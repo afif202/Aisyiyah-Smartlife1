@@ -7,10 +7,19 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart'; // Wajib tambahkan package ini
 
 class DetailDonasi_controller extends GetxController {
-  final _supabase = Supabase.instance.client;
+  final SupabaseClient _supabase;
 
   // Ambil ID dari argument navigasi
-  final String donasiId = Get.parameters['id'] ?? '';
+  final String donasiId;
+  final void Function(String url, String donationName, double amount)? _openWebView;
+
+  DetailDonasi_controller({
+    SupabaseClient? supabaseClient,
+    String? donasiId,
+    void Function(String url, String donationName, double amount)? openWebView,
+  })  : _supabase = supabaseClient ?? Supabase.instance.client,
+        donasiId = donasiId ?? Get.parameters['id'] ?? '',
+        _openWebView = openWebView;
 
   var data = Rxn<Map<String, dynamic>>();
   var loading = true.obs;
@@ -120,11 +129,15 @@ class DetailDonasi_controller extends GetxController {
       // await launchUrl(Uri.parse(invoiceUrl), mode: LaunchMode.externalApplication);
 
       // Opsi B: Buka di WebView dalam Aplikasi (Lebih Seamless)
-      Get.to(() => XenditWebView_view(
-            url: invoiceUrl,
-            donationName: data.value!['nama'] ?? 'Unknown',
-            amount: inputAmount,
-          ));
+      if (_openWebView != null) {
+        _openWebView!(invoiceUrl, data.value!['nama'] ?? 'Unknown', inputAmount);
+      } else {
+        Get.to(() => XenditWebView_view(
+              url: invoiceUrl,
+              donationName: data.value!['nama'] ?? 'Unknown',
+              amount: inputAmount,
+            ));
+      }
     } catch (e) {
       Get.snackbar("Gagal", "Gagal memproses pembayaran: $e",
           backgroundColor: Colors.red, colorText: Colors.white);

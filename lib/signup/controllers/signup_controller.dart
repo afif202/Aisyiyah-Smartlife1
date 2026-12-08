@@ -1,14 +1,20 @@
 import 'package:aisyiyah_smartlife/core/services/ConnectivityService.dart';
 import 'package:aisyiyah_smartlife/data/services/google_auth_service.dart';
-import 'package:aisyiyah_smartlife/routes/app_pages.dart';
+import 'package:aisyiyah_smartlife/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SignUp_controller extends GetxController {
-  final supabase = Supabase.instance.client;
-  final GoogleAuthService _googleAuthService = GoogleAuthService();
+  final SupabaseClient supabase;
+  final GoogleAuthService _googleAuthService;
+
+  SignUp_controller({
+    SupabaseClient? supabaseClient,
+    GoogleAuthService? googleAuthService,
+  })  : supabase = supabaseClient ?? Supabase.instance.client,
+        _googleAuthService = googleAuthService ?? GoogleAuthService();
 
   // --- STEPPER ---
   final currentStep = 1.obs;
@@ -159,7 +165,7 @@ class SignUp_controller extends GetxController {
     }
   }
 
-  void nextStep() async {
+  Future<void> nextStep() async {
     String type = getStepType(currentStep.value);
 
     if (type == 'email') {

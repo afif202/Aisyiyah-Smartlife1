@@ -3,10 +3,13 @@ import 'package:aisyiyah_smartlife/core/services/analytics/AnalyticsService.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:aisyiyah_smartlife/routes/app_pages.dart';
+import 'package:aisyiyah_smartlife/routes/app_routes.dart';
 
 class ForgotPasswordController extends GetxController {
-  final supabase = Supabase.instance.client;
+  final SupabaseClient supabase;
+
+  ForgotPasswordController({SupabaseClient? supabaseClient})
+      : supabase = supabaseClient ?? Supabase.instance.client;
 
   final isLoading = false.obs;
   final emailController = TextEditingController();

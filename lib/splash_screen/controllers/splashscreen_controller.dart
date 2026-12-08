@@ -1,7 +1,8 @@
 import 'package:aisyiyah_smartlife/core/services/notification/NotificationService.dart';
 import 'package:aisyiyah_smartlife/core/services/update/update_service.dart';
 import 'package:aisyiyah_smartlife/data/services/supabase_service.dart';
-import 'package:aisyiyah_smartlife/routes/app_pages.dart';
+import 'package:aisyiyah_smartlife/routes/app_routes.dart';
+import 'package:flutter/foundation.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 class Splashscreen_controller extends GetxController {
+  final NotificationService? _notificationService;
+
+  Splashscreen_controller({NotificationService? notificationService})
+      : _notificationService = notificationService;
+
   final isLoading     = true.obs;
   final statusMessage = 'Menyiapkan aplikasi...'.obs;
 
@@ -46,11 +52,14 @@ class Splashscreen_controller extends GetxController {
   }
 
 
+  @visibleForTesting
+  Future<void> checkLoginStatusForTest() => _checkLoginStatus();
+
   Future<void> _checkLoginStatus() async {
     final prefs       = await SharedPreferences.getInstance();
     final isLoggedIn  = prefs.getBool('isLoggedIn') ?? false;
     final email       = prefs.getString("email") ?? null;
-    final notif = NotificationService();
+    final notif = _notificationService ?? NotificationService();
 
 
      if (isLoggedIn && email != null) {

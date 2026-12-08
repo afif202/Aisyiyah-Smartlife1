@@ -2,14 +2,27 @@ import 'package:aisyiyah_smartlife/core/services/ConnectivityService.dart';
 import 'package:aisyiyah_smartlife/core/services/analytics/AnalyticsService.dart';
 import 'package:aisyiyah_smartlife/donasi/views/XenditWebView_view.dart';
 import 'package:aisyiyah_smartlife/donasi/views/components/DonasiNominalDialog_view.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Donasi_controller extends GetxController {
-  final _supabase = Supabase.instance.client;
-  final Box _cacheBox = Hive.box('donasi_cache');
+  final SupabaseClient _supabase;
+  final Box _cacheBox;
+  final void Function(String url, String donationName, double amount)? _openWebView;
+  final void Function(String namaDonasi, void Function(double) onSubmitted)? _showNominalDialog;
+
+  Donasi_controller({
+    SupabaseClient? supabaseClient,
+    Box? cacheBox,
+    void Function(String url, String donationName, double amount)? openWebView,
+    void Function(String namaDonasi, void Function(double) onSubmitted)? showNominalDialog,
+  })  : _supabase = supabaseClient ?? Supabase.instance.client,
+        _cacheBox = cacheBox ?? Hive.box('donasi_cache'),
+        _openWebView = openWebView,
+        _showNominalDialog = showNominalDialog;
 
   // State Data
   var donasiList = <Map<String, dynamic>>[].obs; // Data asli
@@ -201,17 +214,27 @@ class Donasi_controller extends GetxController {
       _executePaymentToApi(data['id'], amount, data['nama']);
     } else {
       // Jalur B: Nominal Bebas -> Panggil Modal UI
-      Get.dialog(
-        DonasiNominalDialog_view(
-          namaDonasi: data['nama'],
-          onNominalSubmitted: (inputAmount) {
-            // Logic dijalankan setelah user submit modal
-            _executePaymentToApi(data['id'], inputAmount, data['nama']);
-          },
-        ),
-      );
+      if (_showNominalDialog != null) {
+        _showNominalDialog!(data['nama'], (inputAmount) {
+          _executePaymentToApi(data['id'], inputAmount, data['nama']);
+        });
+      } else {
+        Get.dialog(
+          DonasiNominalDialog_view(
+            namaDonasi: data['nama'],
+            onNominalSubmitted: (inputAmount) {
+              // Logic dijalankan setelah user submit modal
+              _executePaymentToApi(data['id'], inputAmount, data['nama']);
+            },
+          ),
+        );
+      }
     }
   }
+
+  @visibleForTesting
+  Future<void> executePaymentToApiForTest(String donasiId, double amount, String donasiNama) =>
+      _executePaymentToApi(donasiId, amount, donasiNama);
 
   /// LOGIC 2: Komunikasi ke API / Edge Function
   Future<void> _executePaymentToApi(String donasiId, double amount, String donasiNama) async {
@@ -238,11 +261,15 @@ class Donasi_controller extends GetxController {
 
       // Navigasi ke WebView
       if (resData['invoice_url'] != null) {
-        Get.to(() => XenditWebView_view(
-              url: resData['invoice_url'],
-              donationName: donasiNama,
-              amount: amount,
-            ));
+        if (_openWebView != null) {
+          _openWebView!(resData['invoice_url'], donasiNama, amount);
+        } else {
+          Get.to(() => XenditWebView_view(
+                url: resData['invoice_url'],
+                donationName: donasiNama,
+                amount: amount,
+              ));
+        }
       }
 
     } catch (e) {

@@ -72,7 +72,8 @@ import 'package:aisyiyah_smartlife/my_quran/views/JadwalSholat/JadwalSholat_view
 import 'package:aisyiyah_smartlife/my_quran/views/KalenderHijriyah/KalenderHijriyah_view.dart';
 import 'package:aisyiyah_smartlife/my_quran/views/BacaQuran/QuranDetail_view.dart';
 
-part 'app_routes.dart';
+import 'app_routes.dart';
+export 'app_routes.dart';
 
 class AppPages {
   AppPages._();
@@ -83,40 +84,40 @@ class AppPages {
 
     // ==== INITAL ROUTE =====
     GetPage(
-      name: _Paths.SPLASHSCREEN,
+      name: AppPaths.SPLASHSCREEN,
       page: () => const Splashscreen_view(),
       binding: Splashscreen_binding(),
     ),
 
     //===== AUTH =====
     GetPage(
-      name: _Paths.LOGIN,
+      name: AppPaths.LOGIN,
       page: () => const LoginView(),
       binding: LoginBinding(),
     ),
     GetPage(
-      name: _Paths.SIGNUP,
+      name: AppPaths.SIGNUP,
       page: () => const SignUp_view(),
       binding: SignUpBinding(),
     ),
     GetPage(
-      name: _Paths.FORGOT_PASSWORD,
+      name: AppPaths.FORGOT_PASSWORD,
       page: () => const ForgotPasswordView(),
       binding: ForgotPasswordBinding(),
     ),
     GetPage(
-      name: _Paths.VERIFY_OTP,
+      name: AppPaths.VERIFY_OTP,
       page: () => const VerifyOtpView(),
     ),
     GetPage(
-      name: _Paths.RESET_PASSWORD,
+      name: AppPaths.RESET_PASSWORD,
       page: () => const ResetPasswordView(),
     ),
 
 
     //=====HomePage=====
     GetPage(
-      name: _Paths.HOME,
+      name: AppPaths.HOME,
       page: () => const HomeView(),
       binding: HomeBinding(),
         transition: Transition.leftToRight,
@@ -125,28 +126,28 @@ class AppPages {
 
     // ===== Menu Feature =====
     GetPage(
-      name: _Paths.JADWALKEGIATAN,
+      name: AppPaths.JADWALKEGIATAN,
       page: () => const JadwalKegiatanView(),
       binding: JadwalKegiatanBinding(),
     ),
     GetPage(
-      name: _Paths.MY_QURAN,
+      name: AppPaths.MY_QURAN,
       page: () => const MyQuranView(),
       binding: MyQuranBinding(),
     ),
     GetPage(
-      name: _Paths.UMKM,
+      name: AppPaths.UMKM,
       page: () => const UmkmView(),
       binding: UmkmBinding(),
     ),
     GetPage(
-      name: _Paths.DONASI,
+      name: AppPaths.DONASI,
       page: () => Donasi_view(),
       binding: Donasi_binding(),
     ),
 
     GetPage(
-      name: _Paths.PROFILE,
+      name: AppPaths.PROFILE,
       page: () => const ProfileView(),
       binding: ProfileBinding(),
       transition: Transition.rightToLeft,
@@ -156,29 +157,29 @@ class AppPages {
     // ===== Detail Page =====
     //khsus buat RK
     GetPage(
-      name: _Paths.DETAILDONASI,
+      name: AppPaths.DETAILDONASI,
       page: () => DetailDonasi_view(),
       binding: DetailDonasi_binding(),
     ),
     GetPage(
-      name: _Paths.RIWAYATDONASI,
+      name: AppPaths.RIWAYATDONASI,
       page: () => RiwayatDonasi_view(),
       binding: RiwayatDonasi_binding(),
     ),
     GetPage(
-      name: _Paths.KELOLADONASI,
+      name: AppPaths.KELOLADONASI,
       page: () => KelolaDonasi_view(),
       binding: KelolaDonasi_binding(),
     ),
 
 
     GetPage(
-      name: _Paths.DETAILKEGIATAN,
+      name: AppPaths.DETAILKEGIATAN,
       page: () => DetailKegiatanView(),
       binding: DetailKegiatanBinding(),
     ),
     GetPage(
-      name: _Paths.DETAILUMKM,
+      name: AppPaths.DETAILUMKM,
       page: () => const DetailUmkmView(),
       binding: DetailUmkmBinding(),
     ),
@@ -186,7 +187,7 @@ class AppPages {
 
     // ===== Manage Page =====
     GetPage(
-      name: _Paths.KELOLAUMKM,
+      name: AppPaths.KELOLAUMKM,
       page: () => KelolaUmkm_view(),
       binding: KelolaUmkm_binding(),
     ),
@@ -194,53 +195,53 @@ class AppPages {
 
     //> MyQuran
     GetPage(
-      name: _Paths.ASMAULHUSNA,
+      name: AppPaths.ASMAULHUSNA,
       page: () => AsmaulHusnaView(),
       binding: AsmaulHusna_binding(),
     ),
     GetPage(
-      name: _Paths.BACA_QURAN,
+      name: AppPaths.BACA_QURAN,
       page: () => QuranListView(),
       binding: QuranBinding(),
     ),
     GetPage(
-      name: _Paths.JADWALSHOLAT,
+      name: AppPaths.JADWALSHOLAT,
       page: () => JadwalSholat_view(),
       binding: JadwalSholat_binding(),
     ),
     GetPage(
-      name: _Paths.KALENDERHIJRIYAH,
+      name: AppPaths.KALENDERHIJRIYAH,
       page: () => KalenderHijriyah_view(),
       binding: KalenderHijriyah_binding(),
     ),
     GetPage(
-      name: _Paths.QURANAUDIOPLAYER,
+      name: AppPaths.QURANAUDIOPLAYER,
       page: () => const QuranAudioList_view(),
       binding: QuranAudioPlayer_binding(),
     ),
 
     //>>MyQuran/Baca_Quran
     GetPage(
-      name: _Paths.DETAIL_SURAH,
+      name: AppPaths.DETAIL_SURAH,
       page: () => QuranDetailView(surah: Get.arguments),
       binding: QuranBinding(),
     ),
 
   //>>MyQuran/QuranAudioPlayer
     GetPage(
-        name: _Paths.QURANAUDIODOWNLOADER,
+        name: AppPaths.QURANAUDIODOWNLOADER,
         page: () => QuranAudioDownloader_view(),
         binding:QuranAudioDownloader_bindings(),
     ),
 
     //Profiles
     GetPage(
-      name: _Paths.PROFILE_DETAIL,
+      name: AppPaths.PROFILE_DETAIL,
       page: () => const DetailStats_view(),
       binding: DetailStatsBinding(),
     ),
     GetPage(
-      name: _Paths.PROFILE_EDIT,
+      name: AppPaths.PROFILE_EDIT,
       page: () => const EditProfileView(),
       binding: EditProfileBinding(),
     ),

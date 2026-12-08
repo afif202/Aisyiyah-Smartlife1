@@ -1,62 +1,60 @@
-part of "app_pages.dart";
-
 abstract class Routes {
   Routes._();
 
   // ==== INITIAL ROUTE =====
-  static const SPLASHSCREEN   = _Paths.SPLASHSCREEN;
+  static const SPLASHSCREEN   = AppPaths.SPLASHSCREEN;
 
   //===== AUTH =====
-  static const LOGIN           = _Paths.LOGIN;
-  static const SIGNUP          = _Paths.SIGNUP;
-  static const FORGOT_PASSWORD = _Paths.FORGOT_PASSWORD;
-  static const VERIFY_OTP      = _Paths.VERIFY_OTP;
-  static const RESET_PASSWORD  = _Paths.RESET_PASSWORD;
+  static const LOGIN           = AppPaths.LOGIN;
+  static const SIGNUP          = AppPaths.SIGNUP;
+  static const FORGOT_PASSWORD = AppPaths.FORGOT_PASSWORD;
+  static const VERIFY_OTP      = AppPaths.VERIFY_OTP;
+  static const RESET_PASSWORD  = AppPaths.RESET_PASSWORD;
 
   //=====HomePage=====
-  static const HOME           = _Paths.HOME;
+  static const HOME           = AppPaths.HOME;
 
   // ===== Menu Feature =====
-  static const JADWALKEGIATAN = _Paths.JADWALKEGIATAN;
-  static const MY_QURAN       = _Paths.MY_QURAN;
-  static const UMKM           = _Paths.UMKM;
+  static const JADWALKEGIATAN = AppPaths.JADWALKEGIATAN;
+  static const MY_QURAN       = AppPaths.MY_QURAN;
+  static const UMKM           = AppPaths.UMKM;
 
   //detail donasi khusus matkul RK
-  static const DETAILDONASI   = _Paths.DETAILDONASI;
-  static const RIWAYATDONASI  = _Paths.RIWAYATDONASI;
+  static const DETAILDONASI   = AppPaths.DETAILDONASI;
+  static const RIWAYATDONASI  = AppPaths.RIWAYATDONASI;
 
-  static const DONASI         = _Paths.DONASI;
+  static const DONASI         = AppPaths.DONASI;
 
-  static const PROFILE        = _Paths.PROFILE;
+  static const PROFILE        = AppPaths.PROFILE;
 
   // ===== Detail Page =====
-  static const DETAILKEGIATAN = _Paths.DETAILKEGIATAN;
-  static const DETAILUMKM     = _Paths.DETAILUMKM;
+  static const DETAILKEGIATAN = AppPaths.DETAILKEGIATAN;
+  static const DETAILUMKM     = AppPaths.DETAILUMKM;
 
   // ===== Manage Page =====
-  static const KELOLAUMKM     = _Paths.KELOLAUMKM;
-  static const KELOLADONASI   = _Paths.KELOLADONASI;
+  static const KELOLAUMKM     = AppPaths.KELOLAUMKM;
+  static const KELOLADONASI   = AppPaths.KELOLADONASI;
 
   //> MyQuran
-  static const ASMAULHUSNA      = _Paths.ASMAULHUSNA;
-  static const BACA_QURAN       = _Paths.BACA_QURAN;
-  static const JADWALSHOLAT     = _Paths.JADWALSHOLAT;
-  static const KALENDERHIJRIYAH = _Paths.KALENDERHIJRIYAH;
-  static const QURANAUDIOPLAYER = _Paths.QURANAUDIOPLAYER;
+  static const ASMAULHUSNA      = AppPaths.ASMAULHUSNA;
+  static const BACA_QURAN       = AppPaths.BACA_QURAN;
+  static const JADWALSHOLAT     = AppPaths.JADWALSHOLAT;
+  static const KALENDERHIJRIYAH = AppPaths.KALENDERHIJRIYAH;
+  static const QURANAUDIOPLAYER = AppPaths.QURANAUDIOPLAYER;
 
   //>>MyQuran/Baca_Quran
-  static const DETAIL_SURAH     = _Paths.DETAIL_SURAH;
+  static const DETAIL_SURAH     = AppPaths.DETAIL_SURAH;
 
   //>>MyQuran/QuranAudioPlayer
-  static const QURANAUDIODOWNLOADER = _Paths.QURANAUDIODOWNLOADER;
+  static const QURANAUDIODOWNLOADER = AppPaths.QURANAUDIODOWNLOADER;
 
   //Profiles
-  static const PROFILE_EDIT   = _Paths.PROFILE_EDIT;
-  static const PROFILE_DETAIL = _Paths.PROFILE_DETAIL;
+  static const PROFILE_EDIT   = AppPaths.PROFILE_EDIT;
+  static const PROFILE_DETAIL = AppPaths.PROFILE_DETAIL;
 }
 
-abstract class _Paths {
-  _Paths._();
+abstract class AppPaths {
+  AppPaths._();
 
   // ======================= INITIAL ROUTE =================================
   static const SPLASHSCREEN       = "/splash_screen/";

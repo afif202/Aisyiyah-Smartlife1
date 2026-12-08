@@ -1,14 +1,20 @@
 import 'package:aisyiyah_smartlife/core/services/analytics/AnalyticsService.dart';
 import 'package:aisyiyah_smartlife/data/services/google_auth_service.dart';
-import 'package:aisyiyah_smartlife/routes/app_pages.dart';
+import 'package:aisyiyah_smartlife/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LoginController extends GetxController {
-  final supabase = Supabase.instance.client;
-  final GoogleAuthService _googleAuthService = GoogleAuthService();
+  final SupabaseClient supabase;
+  final GoogleAuthService _googleAuthService;
+
+  LoginController({
+    SupabaseClient? supabaseClient,
+    GoogleAuthService? googleAuthService,
+  })  : supabase = supabaseClient ?? Supabase.instance.client,
+        _googleAuthService = googleAuthService ?? GoogleAuthService();
 
   final isLoading = false.obs;
   final isPasswordVisible = false.obs;

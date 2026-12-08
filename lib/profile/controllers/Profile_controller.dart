@@ -2,19 +2,25 @@ import 'package:aisyiyah_smartlife/core/services/ConnectivityService.dart';
 import 'package:aisyiyah_smartlife/core/services/analytics/AnalyticsService.dart';
 import 'package:aisyiyah_smartlife/core/services/notification/NotificationService.dart';
 import 'package:aisyiyah_smartlife/core/values/AppColors.dart';
-import 'package:aisyiyah_smartlife/routes/app_pages.dart';
+import 'package:aisyiyah_smartlife/routes/app_routes.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
-import 'package:aisyiyah_smartlife/home/controllers/home_controller.dart';
 
 class Profile_controller extends GetxController {
-  final supabase = Supabase.instance.client;
-  final HomeController homeController = Get.find<HomeController>();
-  final NotificationService notificationService = NotificationService();
-  final Box _cacheBox = Hive.box('profile_cache');
+  final SupabaseClient supabase;
+  final NotificationService notificationService;
+  final Box _cacheBox;
+
+  Profile_controller({
+    SupabaseClient? supabaseClient,
+    NotificationService? notificationService,
+    Box? cacheBox,
+  })  : supabase = supabaseClient ?? Supabase.instance.client,
+        notificationService = notificationService ?? NotificationService(),
+        _cacheBox = cacheBox ?? Hive.box('profile_cache');
 
   var isLoading = false.obs;
   var statsList = <Map<String, dynamic>>[].obs;
