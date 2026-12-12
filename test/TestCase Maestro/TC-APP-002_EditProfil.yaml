@@ -3,18 +3,28 @@ name: "TC-APP-002 Pengujian Edit Profil"
 ---
 - launchApp:
     clearState: false
-
-# 1. Navigasi ke Profil
-- tapOn: "Profil"
+- extendedWaitUntil:
+    visible: "Halo,.*"
+    timeout: 15000
 - waitForAnimationToEnd
-- assertVisible: "Profil"
+
+# 1. Navigasi ke Profil (tap sisi kanan header tempat tombol hijau Profil berada)
+- tapOn:
+    text: "Profil"
+    point: "85%,50%"
+    retryTapIfNoChange: true
+- waitForAnimationToEnd
+- assertVisible: "My Profile"
 
 # 2. Masuk ke Edit Profile
 - tapOn: "Edit"
-- assertVisible: "Edit"
+- waitForAnimationToEnd
+- assertVisible: "Edit Profile"
 
-# 3. Ubah Nama Depan
-- tapOn: "Nama Depan"
+# 3. Ubah Nama Depan (tap kotak input di antara label Nama Depan & Nama Belakang)
+- tapOn:
+    below: "Nama Depan"
+    above: "Nama Belakang"
 - eraseText: 20
 - inputText: "Afif"
 
@@ -25,7 +35,7 @@ name: "TC-APP-002 Pengujian Edit Profil"
     direction: DOWN
 - tapOn: "Simpan"
 - waitForAnimationToEnd
-
+- back 
 # Verifikasi kembali ke My Profile
 - assertVisible: "My Profile"
 

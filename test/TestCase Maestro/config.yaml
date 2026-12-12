@@ -1,0 +1,8 @@
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - "TC-APP-001 Pengujian Jadwal Kegiatan"
+    - "TC-APP-002 Pengujian Edit Profil"
+    - "TC-APP-003 Modul UMKM Aisyiyah"
+    - "TC-APP-005 Modul MyQuran"
+    - "TC-APP-004 Modul Profile Pengguna"

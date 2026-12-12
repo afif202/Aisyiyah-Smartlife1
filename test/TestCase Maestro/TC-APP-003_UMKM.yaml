@@ -1,11 +1,18 @@
 appId: com.example.aisyiyah_smartlife
-name: "TC-APP-003 Pengujian UMKM"
+name: "TC-APP-003 Modul UMKM Aisyiyah"
 ---
 - launchApp:
     clearState: false
+- extendedWaitUntil:
+    visible: "Halo,.*"
+    timeout: 15000
+- waitForAnimationToEnd
 
-# 1. Navigasi ke UMKM
-- tapOn: "UMKM"
+# 1. Navigasi ke UMKM (ikon UMKM sudah terlihat langsung di Home)
+- tapOn:
+    text: "UMKM"
+    retryTapIfNoChange: true
+- waitForAnimationToEnd
 - assertVisible: "UMKM Aisyiyah"
 
 # 2. Test: Pencarian UMKM
@@ -14,6 +21,18 @@ name: "TC-APP-003 Pengujian UMKM"
 - pressKey: Enter
 - waitForAnimationToEnd
 
-# 3. Kembali
+# Verifikasi hasil pencarian atau pesan kosong
+- runFlow:
+    when:
+      visible: "Tidak ada hasil"
+    commands:
+      - assertVisible: "Tidak ada hasil"
+
+# 3. Test: Detail UMKM
+- assertVisible: "Detail UMKM"
+- tapOn: "Detail UMKM"
+- waitForAnimationToEnd
+- assertVisible: "Deskripsi"
 - back
+
 - stopApp

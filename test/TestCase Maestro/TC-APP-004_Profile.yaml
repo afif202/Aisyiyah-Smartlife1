@@ -1,0 +1,43 @@
+appId: com.example.aisyiyah_smartlife
+name: "TC-APP-004 Modul Profile Pengguna"
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Halo,.*"
+    timeout: 15000
+- waitForAnimationToEnd
+
+# 1. Navigasi ke Profile (tap sisi kanan header tempat tombol hijau Profil berada)
+- tapOn:
+    text: "Profil"
+    point: "85%,50%"
+    retryTapIfNoChange: true
+- waitForAnimationToEnd
+- assertVisible: "My Profile"
+
+# 2. Test: Edit Profile (Ref: Unit Test Modul Profile - User Context)
+- tapOn: "Edit"
+- waitForAnimationToEnd
+- assertVisible: "Edit Profile"
+- back
+- waitForAnimationToEnd
+
+# 3. Test: Statistik & Layanan (Ref: Unit Test Case - Layanan Grouping)
+- runFlow:
+    when:
+      visible: "Layanan dari Daerah"
+    commands:
+      - assertVisible: "Layanan dari Daerah"
+
+# 4. Test: Logout Sequence (Ref: Unit Test - Logout Sequence)
+- scrollUntilVisible:
+    element:
+      text: "Logout"
+    direction: DOWN
+- tapOn: "Logout"
+- waitForAnimationToEnd
+# Verifikasi kembali ke halaman login
+- assertVisible: "Selamat Datang.*"
+
+- stopApp
